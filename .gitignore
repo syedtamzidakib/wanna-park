@@ -1,2 +1,14 @@
-config/database.php
+# Local overrides & secrets
+config/database.local.php
+.env
+
+# Runtime files
+storage/logs/*.log
+uploads/facilities/*
+!uploads/facilities/.gitkeep
+
+# OS / editor
+.DS_Store
 Thumbs.db
+.vscode/
+.idea/

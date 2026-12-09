@@ -1,0 +1,49 @@
+@font-face{font-family:Inter;font-weight:400;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-800-normal.woff2)}
+@page{size:A4;margin:18mm 16mm 18mm 16mm}
+html{font-family:Inter,FreeSans,Arial,sans-serif;font-size:10pt;color:#1b1b1f;line-height:1.5}
+body{margin:0}
+header#title-block-header{background:#0b0b0c;color:#fff;margin:0 0 8mm;padding:14mm 12mm 12mm;border-radius:6px;position:relative}
+header#title-block-header:before{content:"P";position:absolute;right:12mm;top:12mm;width:16mm;height:16mm;border-radius:4mm;background:#00b86b;color:#fff;font-weight:800;font-size:26pt;display:flex;align-items:center;justify-content:center}
+h1.title{font-size:26pt;font-weight:800;letter-spacing:-.02em;margin:0 0 3mm;line-height:1.1;max-width:80%}
+p.subtitle{font-size:11pt;color:#b8f5d8;margin:0;font-weight:500}
+nav#TOC{page-break-after:always;border:1px solid #e3e5e3;border-radius:6px;padding:4mm 8mm}
+nav#TOC:before{content:"Contents";display:block;font-weight:800;font-size:14pt;margin:2mm 0}
+nav#TOC ul{list-style:none;padding-left:0;margin:0}
+nav#TOC ul ul{padding-left:6mm}
+nav#TOC li{margin:.6mm 0}
+nav#TOC>ul>li>a{font-weight:600}
+nav#TOC a{color:#1b1b1f;text-decoration:none}
+nav#TOC ul ul ul{display:none}
+h1{font-size:17pt;font-weight:800;letter-spacing:-.01em;margin:9mm 0 3mm;padding-bottom:2mm;border-bottom:2.5px solid #00b86b;page-break-after:avoid}
+h2{font-size:13pt;font-weight:700;margin:6mm 0 2mm;page-break-after:avoid}
+h3{font-size:11pt;font-weight:700;margin:4mm 0 1.5mm;page-break-after:avoid}
+p,li{orphans:3;widows:3}
+a{color:#00804b}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:8.6pt;background:#f1f3f1;padding:.2mm 1mm;border-radius:2px}
+pre{background:#0f1012;color:#e8e8ea;padding:3.5mm 4mm;border-radius:5px;font-size:8.4pt;line-height:1.45;white-space:pre-wrap;page-break-inside:avoid}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;margin:2.5mm 0 4mm;font-size:8.8pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+thead th{background:#0b0b0c;color:#fff;text-align:left;font-weight:600;padding:1.8mm 2.2mm}
+td{padding:1.5mm 2.2mm;border-bottom:1px solid #e3e5e3;vertical-align:top}
+tbody tr:nth-child(even) td{background:#f7f8f7}
+blockquote{margin:3mm 0;padding:2.5mm 4mm;border-left:3px solid #00b86b;background:#effaf4;border-radius:0 4px 4px 0}
+blockquote p{margin:0}
+figure{margin:4mm 0;text-align:center;page-break-inside:avoid}
+figure img{max-width:100%;border:1px solid #dcdedc;border-radius:5px}
+figcaption{font-size:8.5pt;color:#5b5b63;margin-top:1.5mm}
+img.er{border:none;max-height:235mm}
+hr{border:none;border-top:1px solid #e3e5e3}
+nav#TOC{font-size:9pt;line-height:1.35}
+nav#TOC li{margin:0}
+@page wide{size:A4 landscape;margin:12mm 14mm}
+.landscape{page:wide;break-before:page;break-after:page}
+.landscape figure,.erpage figure{margin:0}
+.landscape img.er{width:100%;max-height:170mm;object-fit:contain}
+.erpage{break-before:page;break-after:page}
+.erpage img.er{width:100%;max-height:245mm;object-fit:contain}
+blockquote{break-inside:avoid}

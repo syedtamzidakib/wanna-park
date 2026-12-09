@@ -1,0 +1,25 @@
+erDiagram
+  users ||--o| parking_partners : "runs business"
+  parking_partners ||--o{ parking_facilities : owns
+  users ||--o{ vehicles : registers
+  parking_facilities ||--o{ parking_slots : contains
+  parking_facilities ||--o{ facility_rates : "prices per type"
+  parking_facilities ||--o{ facility_amenities : has
+  users ||--o{ bookings : makes
+  vehicles ||--o{ bookings : "used in"
+  parking_slots ||--o{ bookings : "reserved by"
+  parking_facilities ||--o{ bookings : "at"
+  bookings ||--o{ payments : "paid by"
+  bookings ||--o| cancellations : "may have"
+  bookings ||--o| reviews : "may get"
+  parking_slots ||--o| sensors : "fitted with"
+  sensors ||--o{ sensor_readings : sends
+  parking_slots ||--o{ slot_incidents : "logged on"
+  users ||--o{ complaints : raises
+  users ||--o{ notifications : receives
+  users ||--o{ favorites : saves
+  parking_facilities ||--o{ favorites : "saved as"
+  users ||--o{ activity_logs : "acts in"
+  bookings ||--o{ slot_incidents : "may relate"
+  parking_facilities ||--o{ complaints : "about"
+  parking_facilities ||--o{ sensors : "has"
