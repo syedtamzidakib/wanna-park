@@ -130,7 +130,11 @@ Each page includes `includes/bootstrap.php`, which loads the configuration, star
 
 The design takes direction from Uber (black and white, very bold headlines, a search card front and centre, pill buttons), Pathao (local, friendly, mobile-first, prices in ৳) and Chargetrip (a dark map-centred technology panel). Wanna Park's own identity is **ink black with yellow**: `#FACC15` in dark mode and a darker gold `#946800` in light mode, so text stays readable. The logo is a W drawn as parking bay lines with a car parked in it. The same colour language is used everywhere: green available, amber reserved, red occupied, grey unavailable, violet discrepancy. The CSS is a hand-written design system (`assets/css/app.css`) with no framework, and every page was checked at desktop (1366 px) and phone (390 px) widths.
 
-![Home page](img/home.png)
+**Dark mode** covers every page. It follows the device setting until the user picks a mode with the sun/moon button in the top bar, and the choice is remembered. Tickets and reports always print on white.
+
+![Home page in light mode](img/home.png)
+
+![Home page in dark mode](img/home-dark.png)
 
 # 5. Core logic
 
@@ -239,7 +243,7 @@ The simulator follows a realistic daily curve (about 25 % full at 10 AM, 45 % at
 
 `php tests/run.php` creates a temporary database `wanna_park_test` from `sql/wanna_park.sql`, adds its own private test car park, runs the checks below against the real services, and drops the test database at the end. The demo data is never touched.
 
-**Result of the final run (Linux, PHP 8.3, MariaDB 10.11): 48 passed, 0 failed, 0 skipped.**
+**Result of the final run (Linux, PHP 8.3, MariaDB 10.11): 48 passed, 0 failed, 0 skipped.** On Windows 11 with XAMPP (PHP 8.2, MariaDB 10.4): 47 passed, 0 failed, 1 skipped (the concurrency test needs `pcntl`).
 
 | Area | What is checked |
 |---|---|
@@ -269,10 +273,10 @@ Every page of all three roles was opened in Chromium (via Playwright) at **1366 
 
 To be clear about the limits of this testing:
 
-* The project was developed and tested on **Linux** with the PHP built-in web server. It has **not been run on a real Windows PC with XAMPP's Apache**. It uses only standard PHP and MySQL features that XAMPP provides, and the `.htaccess` rules use Apache 2.4 syntax, but this was not verified on Windows.
+* The project was first developed on **Linux** and has since been run on **Windows 11 with XAMPP** (Apache, PHP 8.2, MariaDB 10.4), where the automated tests pass and the main pages of all three roles were opened in Microsoft Edge. Other Windows or XAMPP versions were not tried.
 * The **camera QR scanner** was not tried with a real camera (no camera was available). Manual entry of the Booking ID always works as a fallback.
 * The concurrency test needs PHP's `pcntl` extension and is skipped on Windows; the row lock is still exercised by the other booking tests.
-* Map tiles come from OpenStreetMap (free, no API key; the dark home-page map is the same tiles darkened with CSS) and need internet; the screenshots in this document were taken offline, so the maps show the "tiles need internet" notice.
+* Map tiles come from OpenStreetMap (free, no API key; the dark home-page map is the same tiles darkened with CSS) and need internet. Without it the maps show a "tiles need internet" notice and the markers still work.
 * No real payment gateway or LoRa hardware was involved, by design.
 
 # 8. Limitations and future work

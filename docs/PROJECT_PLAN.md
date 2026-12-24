@@ -223,7 +223,7 @@ parking_slots ── sensors ─< sensor_readings
 | 22 | **Automated test-suite** (48 checks), including a real **concurrency test** where 10 processes try to book the same slot at the same moment and exactly one wins | Proves double booking can't happen |
 | 23 | **Background sensor simulation**: simulated sensors report every 5 minutes on their own (admin can switch it off) | The live map never looks frozen in a demo |
 | 24 | **Overstay & unpaid list, arriving-soon list** on the partner check-in screen | Gate staff see what needs attention at a glance |
-| 25 | **30 days of realistic demo history** (≈940 bookings) | Reports and charts show real trends from the database |
+| 25 | **30 days of realistic demo history** (≈1,050 bookings) | Reports and charts show real trends from the database |
 
 ### 4.3 Things documented as real-world considerations (not claimed as solved)
 
@@ -367,7 +367,7 @@ The tests use a separate database (`wanna_park_test`), which they create and del
 
 ## Part 8 — Git and GitHub: every command, step by step
 
-> **Important:** *I (Claude) did not push anything to any GitHub repository.* The project is delivered only as a ZIP. The commands below are for **the project owner** to run on their own PC when they are ready.
+> **Important:** the project is on GitHub at <https://github.com/syedtamzidakib/wanna-park>. The commands below are for **the project owner** to publish changes from their own PC.
 >
 > Run every command in **VS Code's terminal** (**Terminal → New Terminal**). The terminal must be **inside the project folder**: the prompt should end with `C:\xampp\htdocs\wanna-park>`. If it doesn't, type `cd C:\xampp\htdocs\wanna-park` first.
 
@@ -522,4 +522,4 @@ Open `https://github.com/<owner>/wanna-park` in the browser. You should see the 
 * [x] `docs/DATABASE_DOCUMENTATION.pdf`
 * [x] `README.md` with demo accounts
 * [x] `tests/` automated test-suite and the test results
-* [x] Nothing pushed to GitHub
+* [x] Published on GitHub

@@ -96,7 +96,7 @@ docs/                       Plan + installation, project and database documentat
 * **IoT sensors are simulated.** No real LoRa hardware was used. The ingest API is ready for a real gateway but was only tested with simulated frames.
 * **Map tiles need internet** (OpenStreetMap). Without it the map shows a notice; markers, lists and everything else still work.
 * **Notifications are in-app only** (no real SMS or email).
-* Developed and tested on Linux with PHP 8.3 and MariaDB 10.11, with the PHP built-in server and Chromium at desktop and phone sizes. **It has not been run on a real Windows XAMPP install**, the **camera QR scanner has not been tried with a real camera** (manual Booking ID entry always works), and the concurrency test needs the `pcntl` extension, so on Windows that one test is skipped.
+* First developed on Linux (PHP 8.3, MariaDB 10.11), and since run on Windows 11 with XAMPP (Apache, PHP 8.2, MariaDB 10.4). The **camera QR scanner has not been tried with a real camera** (manual Booking ID entry always works), and the concurrency test needs the `pcntl` extension, so on Windows that one test is skipped.
 
 ## Third-party libraries (bundled, no internet needed)
 

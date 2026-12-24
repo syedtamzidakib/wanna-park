@@ -139,7 +139,7 @@ A booking is always tied to one vehicle. Soft-deleted (`deleted_at`) so old book
 
 A physical car park owned by a partner. Capacity numbers are NOT stored: they are calculated from `parking_slots` so they can never drift out of sync.
 
-*Demo rows:* 8
+*Demo rows:* 9
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -173,7 +173,7 @@ A physical car park owned by a partner. Capacity numbers are NOT stored: they ar
 
 CCTV, guard, covered, EV charging…
 
-*Demo rows:* 36
+*Demo rows:* 40
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ CCTV, guard, covered, EV charging…
 
 Hourly price for each slot type in each facility.
 
-*Demo rows:* 38
+*Demo rows:* 42
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -207,7 +207,7 @@ Hourly price for each slot type in each facility.
 
 Every physical space (`F1-A01`, `B1-M03`…). It holds **two separate realities**: `status` is operational (active / maintenance / disabled), and `occupancy_state` is physical, reported by sensors (empty / occupied / unknown). Booking state lives in `bookings` and is never mixed with occupancy.
 
-*Demo rows:* 338
+*Demo rows:* 388
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -234,7 +234,7 @@ Every physical space (`F1-A01`, `B1-M03`…). It holds **two separate realities*
 
 The heart of Wanna Park. `booking_code` is the human-friendly ID shown to customers (`WP-7K3M9Q`); `qr_token` is a 128-bit random secret encoded in the QR code. **Overlap rule:** a slot may not have two pending/confirmed/active bookings whose `[start_time, end_time)` ranges intersect. This is enforced in `BookingService` with `SELECT … FOR UPDATE` on the slot row.
 
-*Demo rows:* 942
+*Demo rows:* 1047
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -276,7 +276,7 @@ The heart of Wanna Park. `booking_code` is the human-friendly ID shown to custom
 
 Kept separate from bookings. One booking can have several payment rows: the booking fee, failed attempts, an overstay charge, a refund. ALL payments are SIMULATED (demo) — no real money moves.
 
-*Demo rows:* 997
+*Demo rows:* 1104
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@ Kept separate from bookings. One booking can have several payment rows: the book
 
 One row per cancelled booking with the refund decision.
 
-*Demo rows:* 73
+*Demo rows:* 92
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ One row per cancelled booking with the refund decision.
 
 One (simulated) LoRa parking sensor per slot.
 
-*Demo rows:* 304
+*Demo rows:* 354
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -344,7 +344,7 @@ One (simulated) LoRa parking sensor per slot.
 
 Every uplink received (simulated, hardware or manual).
 
-*Demo rows:* 346
+*Demo rows:* 334
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -391,7 +391,7 @@ Unauthorised parking, wrong vehicle, overstay, sensor fault.
 
 One review per completed booking.
 
-*Demo rows:* 314
+*Demo rows:* 330
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -474,7 +474,7 @@ Customers' saved car parks.
 
 Audit trail.
 
-*Demo rows:* 7
+*Demo rows:* 6
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -495,7 +495,7 @@ Audit trail.
 
 Platform policies, editable by the admin.
 
-*Demo rows:* 19
+*Demo rows:* 18
 
 | Column | Type | Null | Default | Key |
 |---|---|---|---|---|
@@ -604,11 +604,11 @@ The demo data is set in Sylhet. Dates are written relative to the import day (`C
 | Data | Amount |
 |---|---|
 | Users | 40 (1 admin, 3 partners, 36 customers) |
-| Car parks | 8 (6 approved, 2 pending approval) with 338 spaces and 304 simulated sensors (spaces in car parks that are not yet approved have none) |
-| Bookings | 942, covering the last 30 days, today and the next few days, in every status |
-| Payments | 997 rows (bookings, extensions, overstays, refunds and some failed attempts) |
-| Reviews / cancellations | 314 / 73 |
-| Settings | 19 policy values |
+| Car parks | 9 (7 approved, 2 pending approval) with 388 spaces and 354 simulated sensors (spaces in car parks that are not yet approved have none) |
+| Bookings | 1,047, covering the last 30 days, today and the next few days, in every status |
+| Payments | 1,104 rows (bookings, extensions, overstays, refunds and some failed attempts) |
+| Reviews / cancellations | 330 / 92 |
+| Settings | 18 policy values |
 
 All names, phone numbers, plates, licences and transactions are **fictional**. Passwords are stored as bcrypt hashes (`password_hash()`).
 

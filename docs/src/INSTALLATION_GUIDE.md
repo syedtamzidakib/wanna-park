@@ -63,7 +63,7 @@ You only need **one** of these two options.
 2. Click the **Import** tab at the top of the page. You don't need to create a database first: the SQL file creates `wanna_park` itself.
 3. Click **Choose File** and pick **`C:\xampp\htdocs\wanna-park\sql\wanna_park.sql`**.
 4. Leave every other option as it is, scroll down and click **Import** (in older versions the button is **Go**).
-5. Wait a few seconds. The file is about 0.9 MB.
+5. Wait a few seconds. The file is about 1 MB.
 
 *Check:* a green message says *"Import has been successfully finished"*, and the left panel shows a database **`wanna_park`** with **20 tables**.
 
@@ -148,7 +148,7 @@ The first keeps sending simulated sensor readings for car park 1 every 10 second
 
 # Part B — Git and GitHub from VS Code
 
-> **Note:** the project was delivered as a ZIP only. **Nothing was pushed to any GitHub repository.** These commands are for the project owner to run on their own PC when ready.
+> **Note:** the project is on GitHub at <https://github.com/syedtamzidakib/wanna-park>. These commands are for the project owner to publish changes from their own PC.
 
 Run every command in **VS Code's terminal** (**Terminal → New Terminal**). The terminal must be inside the project folder: the prompt should end with `C:\xampp\htdocs\wanna-park>`. If it doesn't, type:
 

@@ -1,15 +1,15 @@
-@font-face{font-family:Inter;font-weight:400;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-400-normal.woff2)}
-@font-face{font-family:Inter;font-weight:500;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-500-normal.woff2)}
-@font-face{font-family:Inter;font-weight:600;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-600-normal.woff2)}
-@font-face{font-family:Inter;font-weight:700;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-700-normal.woff2)}
-@font-face{font-family:Inter;font-weight:800;src:url(file:///home/user/wanna-park/assets/fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../../assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../assets/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(../../assets/fonts/inter-latin-800-normal.woff2)}
 @page{size:A4;margin:18mm 16mm 18mm 16mm}
 html{font-family:Inter,FreeSans,Arial,sans-serif;font-size:10pt;color:#1b1b1f;line-height:1.5}
 body{margin:0}
 header#title-block-header{background:#0b0b0c;color:#fff;margin:0 0 8mm;padding:14mm 12mm 12mm;border-radius:6px;position:relative}
-header#title-block-header:before{content:"W";position:absolute;right:12mm;top:12mm;width:16mm;height:16mm;border-radius:4mm;background:#facc15;color:#0b0b0c;font-weight:800;font-size:26pt;display:flex;align-items:center;justify-content:center}
+header#title-block-header:before{content:"";position:absolute;right:12mm;top:12mm;width:16mm;height:16mm;border-radius:4mm;background:url(../../assets/images/logo.svg) center/contain no-repeat}
 h1.title{font-size:26pt;font-weight:800;letter-spacing:-.02em;margin:0 0 3mm;line-height:1.1;max-width:80%}
-p.subtitle{font-size:11pt;color:#b8f5d8;margin:0;font-weight:500}
+p.subtitle{font-size:11pt;color:#fde68a;margin:0;font-weight:500}
 nav#TOC{page-break-after:always;border:1px solid #e3e5e3;border-radius:6px;padding:4mm 8mm}
 nav#TOC:before{content:"Contents";display:block;font-weight:800;font-size:14pt;margin:2mm 0}
 nav#TOC ul{list-style:none;padding-left:0;margin:0}
@@ -47,3 +47,5 @@ nav#TOC li{margin:0}
 .erpage{break-before:page;break-after:page}
 .erpage img.er{width:100%;max-height:245mm;object-fit:contain}
 blockquote{break-inside:avoid}
+header#title-block-header h1.title{border:0;padding:0}
+header#title-block-header code{background:none;color:inherit;font-size:inherit;padding:0}
