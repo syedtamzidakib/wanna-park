@@ -24,7 +24,12 @@ if ($start < now()->modify('-5 minutes')) {
 }
 $slots = AvailabilityService::slotsForWindow((int) $facility['id'], $start, $end, $vehicle);
 $quoteMinutes = PricingService::billableMinutes(PricingService::minutesBetween($start, $end));
+$isOpen = Facility::isOpenFor($facility, $start, $end);
 foreach ($slots as &$s) {
+    if (!$isOpen && $s['state'] === 'available') {
+        $s['state'] = 'unavailable';
+        $s['reason'] = 'Closed at this time';
+    }
     $s['price'] = $s['rate'] !== null ? PricingService::amountFor((float) $s['rate'], $quoteMinutes) : null;
 }
 unset($s);

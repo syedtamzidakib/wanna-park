@@ -230,6 +230,32 @@ test('With a motorcycle selected, car spaces show as restricted', function () us
     }
 });
 
+test('Search counts free spaces for the chosen time, not for right now', function () use ($fid, $slot, $at, $aliceCar) {
+    $find = static function (array $window, array $more = []) use ($fid) {
+        foreach (Facility::search(['window' => $window] + $more) as $f) {
+            if ((int) $f['id'] === $fid) {
+                return $f['window'];
+            }
+        }
+        return null;
+    };
+    eq(['open' => true, 'free' => 2], $find([$at('+3 hours'), $at('+4 hours')]), 'A01 is held at that time');
+    eq(['open' => true, 'free' => 3], $find([$at('+30 hours'), $at('+31 hours')]), 'all three bookable spaces are free');
+    eq(['open' => true, 'free' => 2], $find([$at('+30 hours'), $at('+31 hours')], ['vehicle' => Vehicle::find($aliceCar)]), 'a car cannot use the motorcycle space');
+    Database::update('parking_facilities', ['is_24h' => 0, 'opening_time' => '08:00:00', 'closing_time' => '20:00:00'], ['id' => $fid]);
+    $day = now()->modify('+2 days');
+    eq(true, $find([$day->setTime(9, 0), $day->setTime(11, 0)])['open'], 'open in the morning');
+    eq(['open' => false, 'free' => 0], $find([$day->setTime(19, 0), $day->setTime(21, 0)]), 'closes during the stay');
+    Database::update('parking_facilities', ['is_24h' => 1, 'opening_time' => '00:00:00', 'closing_time' => '23:59:00'], ['id' => $fid]);
+});
+test('After login people may only be sent back to a car park page', function () {
+    $good = 'facility.php?id=3&date=2026-12-25&start=09:30&duration=120&slot=14';
+    eq($good, safe_return($good));
+    foreach (['https://evil.example', '//evil.example', 'facility.php?id=1//evil', "facility.php?id=1\n", 'admin/users.php', 'facility.php?id=x', '../facility.php?id=1', null, ['a']] as $bad) {
+        eq('', safe_return($bad), 'accepted ' . var_export($bad, true));
+    }
+});
+
 section('Payments (simulated)');
 test('The failing test card is declined and the booking stays pending', function () use ($alice) {
     $p = PaymentService::payBooking((int) $GLOBALS['b1']['id'], $alice, 'demo_card', PaymentService::FAILING_TEST_CARD);

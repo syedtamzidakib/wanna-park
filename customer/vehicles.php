@@ -2,9 +2,7 @@
 require dirname(__DIR__) . '/includes/bootstrap.php';
 $user = require_role('customer');
 $uid = (int) $user['id'];
-$return = (string) input('return', '');
-// Only allow returning to a local facility page.
-$returnUrl = preg_match('/^facility\.php\?id=\d+(&[\w=&:%-]*)?$/', $return) ? $return : '';
+$returnUrl = safe_return(input('return')); // back to the car park the driver was booking
 
 $editing = input_int('edit') ? Vehicle::findOwned(input_int('edit'), $uid) : null;
 $errors = [];
@@ -58,7 +56,7 @@ if (is_post()) {
                 flash('success', 'Vehicle added.');
             }
             if ($returnUrl) {
-                redirect($returnUrl . (strpos($returnUrl, 'vehicle_id=') === false ? '&vehicle_id=' . $id : ''));
+                redirect(preg_replace('/&vehicle=\d*/', '', $returnUrl) . '&vehicle=' . $id);
             }
             redirect('customer/vehicles.php');
         }
@@ -137,7 +135,7 @@ require dirname(__DIR__) . '/includes/app_header.php';
         </div>
         <div class="field"><label for="color">Colour</label><input class="input" id="color" name="color" value="<?= e($f['color']) ?>" placeholder="White"></div>
         <label class="check mb-2"><input type="checkbox" name="is_ev" value="1" <?= $f['is_ev'] ? 'checked' : '' ?>> Electric vehicle (can use EV charging spaces)</label>
-        <div class="row"><button class="btn" type="submit">Save vehicle</button><?php if ($vehicles): ?><a class="btn btn-ghost" href="<?= e(url('customer/vehicles.php')) ?>">Cancel</a><?php endif; ?></div>
+        <div class="row"><button class="btn" type="submit"><?= $returnUrl ? 'Save and continue booking' : 'Save vehicle' ?></button><?php if ($vehicles): ?><a class="btn btn-ghost" href="<?= e(url('customer/vehicles.php')) ?>">Cancel</a><?php endif; ?></div>
       </form>
     </section>
   </aside>

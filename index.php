@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
           ['event_venue', 'Events', 'Coming soon'], ['private', 'Private lots', 'Coming soon'],
       ] as [$type, $title, $sub]):
           $n = $typesAvailable[$type] ?? 0; ?>
-        <a class="service" href="<?= e(url('search.php', ['type' => $type])) ?>">
+        <a class="service<?= $n ? '' : ' is-soon' ?>" href="<?= e(url('search.php', ['type' => $type])) ?>">
           <span class="icon-box"><?= icon(facility_type_icon($type), 22) ?></span>
           <span><strong><?= e($title) ?></strong><br><small><?= $n ? $n . ' car park' . ($n > 1 ? 's' : '') : e($sub) ?></small></span>
         </a>
@@ -172,8 +172,9 @@ require __DIR__ . '/includes/header.php';
       </ul>
       <span class="demo-label"><?= icon('info', 12) ?> University demo: sensors are simulated in software</span>
     </div>
-    <div class="iot-demo">
-      <div class="row-between mb-2"><strong>Latest sensor uplinks</strong><span class="badge badge-green">Simulated gateway SYL-GW-01</span></div>
+    <details class="iot-demo">
+      <summary><strong>See the raw sensor data</strong><span class="muted small">For the technically curious</span></summary>
+      <p class="mt-2"><span class="badge badge-green">Simulated gateway SYL-GW-01</span></p>
       <?php if ($readings): foreach ($readings as $r): ?>
         <div class="iot-row">
           <span><strong><?= e($r['slot_code']) ?></strong> <span class="muted">· <?= e($r['name']) ?></span></span>
@@ -182,7 +183,7 @@ require __DIR__ . '/includes/header.php';
       <?php endforeach; else: ?>
         <p class="muted">No readings yet — start the simulator from a partner dashboard.</p>
       <?php endif; ?>
-    </div>
+    </details>
   </div>
 </section>
 

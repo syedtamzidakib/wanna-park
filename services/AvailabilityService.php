@@ -59,6 +59,15 @@ final class AvailabilityService
         return $slot['occupancy_state'] === 'occupied' && $start <= $soon;
     }
 
+    /** How many spaces can be booked for [start,end), optionally only those of one type or fitting one vehicle. */
+    public static function freeCount(int $facilityId, DateTimeImmutable $start, DateTimeImmutable $end, ?array $vehicle = null, string $type = ''): int
+    {
+        return count(array_filter(
+            self::slotsForWindow($facilityId, $start, $end, $vehicle),
+            static fn ($s) => $s['state'] === 'available' && ($type === '' || $s['type'] === $type)
+        ));
+    }
+
     /**
      * Every slot of a facility with an availability verdict for [start,end):
      *   state: available | booked | occupied | unavailable | restricted

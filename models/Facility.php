@@ -153,7 +153,8 @@ final class Facility
 
     /**
      * Public search: approved facilities with live availability and lowest price.
-     * Filters: q (name/area/address), area, type, slot_type, sort, lat/lng for distance.
+     * Filters: q (name/area/address), area, type, slot_type, sort, lat/lng for distance,
+     * window [start, end] (+ vehicle) to get and sort by availability for that time instead of right now.
      */
     public static function search(array $filters = []): array
     {
@@ -197,6 +198,13 @@ final class Facility
             $r['distance_km'] = ($lat !== null && $lng !== null && $r['latitude'] !== null)
                 ? round(distance_km($lat, $lng, (float) $r['latitude'], (float) $r['longitude']), 1) : null;
             $r['is_open_now'] = self::isOpenNow($r);
+            $r['window'] = ['open' => $r['is_open_now'], 'free' => $r['stats']['available']];
+            if (!empty($filters['window'])) {
+                [$from, $to] = $filters['window'];
+                $open = self::isOpenFor($r, $from, $to);
+                $r['window'] = ['open' => $open, 'free' => $open
+                    ? AvailabilityService::freeCount((int) $r['id'], $from, $to, $filters['vehicle'] ?? null, (string) ($filters['slot_type'] ?? '')) : 0];
+            }
         }
         unset($r);
         $sort = $filters['sort'] ?? '';
@@ -206,14 +214,14 @@ final class Facility
                 case 'price':
                     return ($a[$rate] ?? 9e9) <=> ($b[$rate] ?? 9e9);
                 case 'availability':
-                    return $b['stats']['available'] <=> $a['stats']['available'];
+                    return $b['window']['free'] <=> $a['window']['free'];
                 case 'rating':
                     return ($b['avg_rating'] ?? 0) <=> ($a['avg_rating'] ?? 0);
                 case 'distance':
                     return ($a['distance_km'] ?? 9e9) <=> ($b['distance_km'] ?? 9e9);
                 default:
-                    // Recommended: open now, then most available
-                    return [$b['is_open_now'], $b['stats']['available']] <=> [$a['is_open_now'], $a['stats']['available']];
+                    // Recommended: open, then most available
+                    return [$b['window']['open'], $b['window']['free']] <=> [$a['window']['open'], $a['window']['free']];
             }
         });
         return $rows;

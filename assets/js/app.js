@@ -96,7 +96,7 @@
       if (f.car !== null) { prices.push('Car ' + WP.money(f.car) + '/h'); }
       if (f.bike !== null) { prices.push('Motorcycle ' + WP.money(f.bike) + '/h'); }
       return WP.marker(map, f.lat, f.lng, f.open ? f.free : '–', cls,
-        '<strong>' + WP.esc(f.name) + '</strong><br>' + WP.esc(f.area) + ' · ' + (f.open ? f.free + ' free' : 'Closed now') + '<br>' + prices.join(' · ') +
+        '<strong>' + WP.esc(f.name) + '</strong><br>' + WP.esc(f.area) + ' · ' + (f.open ? f.free + ' free' : (f.closed || 'Closed now')) + '<br>' + prices.join(' · ') +
         '<br><a href="' + WP.esc(WP.url('facility.php?id=' + f.id + query)) + '">View &amp; book →</a>',
         f.open ? (f.car !== null ? WP.money(f.car) : 'P') : 'Closed');
     },

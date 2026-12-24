@@ -1,8 +1,9 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 
+$return = safe_return(input('return'));
 if (is_logged_in()) {
-    redirect(dashboard_url_for(current_role()));
+    redirect($return ?: dashboard_url_for(current_role()));
 }
 $errors = [];
 if (is_post()) {
@@ -10,8 +11,8 @@ if (is_post()) {
     [$userId, $errors] = AuthService::register($_POST, 'customer');
     if ($userId) {
         AuthService::login(User::find($userId));
-        flash('success', 'Account created! Add your vehicle to start booking.');
-        redirect('customer/vehicles.php', ['new' => 1]);
+        flash('success', $return ? 'Account created! Add your vehicle to finish your booking.' : 'Account created! Add your vehicle to start booking.');
+        redirect('customer/vehicles.php', ['new' => 1] + ($return ? ['return' => $return] : []));
     }
     remember_input($_POST);
 }
@@ -25,9 +26,10 @@ $authSub = 'Create a free driver account to reserve parking across Sylhet.';
   <div class="auth-form">
     <div class="inner">
       <h1>Create your account</h1>
-      <p class="muted">Takes less than a minute. Already registered? <a class="link" href="<?= e(url('login.php')) ?>">Log in</a></p>
+      <p class="muted">Takes less than a minute. Already registered? <a class="link" href="<?= e(url('login.php', $return ? ['return' => $return] : [])) ?>">Log in</a></p>
       <form method="post" novalidate>
         <?= csrf_field() ?>
+        <?php if ($return): ?><input type="hidden" name="return" value="<?= e($return) ?>"><?php endif; ?>
         <div class="field"><label for="full_name">Full name</label><input class="input <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>" id="full_name" name="full_name" value="<?= e(old('full_name')) ?>" autocomplete="name" required><?= field_error($errors, 'full_name') ?></div>
         <div class="form-row">
           <div class="field"><label for="email">Email</label><input class="input <?= isset($errors['email']) ? 'is-invalid' : '' ?>" type="email" id="email" name="email" value="<?= e(old('email')) ?>" autocomplete="email" required><?= field_error($errors, 'email') ?></div>

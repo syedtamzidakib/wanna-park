@@ -10,15 +10,19 @@ $filters = [
     'lat'       => input('lat'),
     'lng'       => input('lng'),
 ];
-// If the free-text query exactly matches an area, search by area.
+// Results are for the time the driver chose, and for their own vehicle when we know it.
+[$from, $to] = $filters['window'] = requested_window();
+$user = current_user();
+if ($user && $user['role'] === 'customer' && $filters['slot_type'] === '') {
+    $filters['vehicle'] = Vehicle::forUser((int) $user['id'])[0] ?? null;
+}
+$minutes = PricingService::minutesBetween($from, $to);
 $results = Facility::search($filters);
 // Keep the requested time window so the facility page opens pre-filled.
-$timeQuery = array_filter([
-    'date' => input('date'), 'start' => input('start'), 'duration' => input('duration'),
-]);
+$timeQuery = input('start') ? ['date' => $from->format('Y-m-d'), 'start' => $from->format('H:i'), 'duration' => $minutes] : [];
 $mapData = array_map(static fn ($f) => [
     'id' => (int) $f['id'], 'name' => $f['name'], 'lat' => (float) $f['latitude'], 'lng' => (float) $f['longitude'],
-    'free' => $f['stats']['available'], 'open' => $f['is_open_now'], 'car' => $f['car_rate'], 'bike' => $f['bike_rate'], 'area' => $f['area'],
+    'free' => $f['window']['free'], 'open' => $f['window']['open'], 'closed' => 'Closed at this time', 'car' => $f['car_rate'], 'bike' => $f['bike_rate'], 'area' => $f['area'],
 ], $results);
 
 page_title('Find parking');
@@ -29,12 +33,20 @@ require __DIR__ . '/includes/header.php';
 <div class="search-layout">
   <section class="search-list">
     <form method="get" class="mb-2" id="search-form">
-      <?php foreach ($timeQuery as $k => $v): ?><input type="hidden" name="<?= e($k) ?>" value="<?= e($v) ?>"><?php endforeach; ?>
       <?php if ($filters['lat'] !== null): ?><input type="hidden" name="lat" value="<?= e($filters['lat']) ?>"><input type="hidden" name="lng" value="<?= e($filters['lng']) ?>"><?php endif; ?>
       <div class="row mb-2">
         <div class="input-icon grow"><?= icon('search', 18) ?><input class="input" name="q" value="<?= e($filters['q']) ?>" placeholder="Search area or car park"></div>
         <button class="btn" type="submit">Search</button>
       </div>
+      <details class="when">
+        <summary><?= icon('calendar', 16) ?> <strong><?= e(fmt_date($from, 'D, j M')) ?> · <?= e(fmt_time($from)) ?> · <?= e(fmt_minutes($minutes)) ?></strong> <span class="link">Change time</span></summary>
+        <div class="when-fields">
+          <div class="field"><label for="date">Date</label><input class="input" type="date" id="date" name="date" value="<?= e($from->format('Y-m-d')) ?>" min="<?= e(now()->format('Y-m-d')) ?>" max="<?= e(now()->modify('+' . Setting::int('max_advance_days') . ' days')->format('Y-m-d')) ?>"></div>
+          <div class="field"><label for="start">Arrive at</label><input class="input" type="time" id="start" name="start" step="900" value="<?= e($from->format('H:i')) ?>"></div>
+          <div class="field"><label for="duration">How long?</label><select class="input" id="duration" name="duration"><?php foreach (duration_options() + [$minutes => fmt_minutes($minutes)] as $m => $l): ?><option value="<?= $m ?>" <?= $m === $minutes ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
+          <button class="btn" type="submit">Update</button>
+        </div>
+      </details>
       <div class="filters">
         <select class="input input-sm" name="type" data-autosubmit aria-label="Place type">
           <option value="">All places</option>
@@ -58,7 +70,6 @@ require __DIR__ . '/includes/header.php';
 
     <div class="row-between mb-2">
       <h1 class="mb-0" style="font-size:1.35rem"><?= count($results) ?> car park<?= count($results) === 1 ? '' : 's' ?> <?= $filters['q'] !== '' ? 'for “' . e($filters['q']) . '”' : 'in Sylhet' ?></h1>
-      <?php if ($timeQuery): ?><span class="tag"><?= icon('calendar', 14) ?> <?= e(fmt_date($timeQuery['date'] ?? 'today', 'j M')) ?> · <?= e($timeQuery['start'] ?? '') ?> · <?= e(fmt_minutes((int) ($timeQuery['duration'] ?? 120))) ?></span><?php endif; ?>
     </div>
 
     <?php if (!$results): ?>
@@ -77,15 +88,13 @@ require __DIR__ . '/includes/header.php';
             <span><?= icon('clock', 14) ?> <?= e(Facility::hoursLabel($f)) ?></span>
             <?php if ($f['avg_rating']): ?><span><?= stars((float) $f['avg_rating'], 12) ?> <?= number_format((float) $f['avg_rating'], 1) ?></span><?php endif; ?>
           </div>
-          <?= capacity_meter($f['stats']) ?>
           <div class="facility-foot mt-1">
-            <?= availability_label($f['stats'], $f['is_open_now']) ?>
+            <?= window_label($f['window']) ?>
             <?= price_label($f) ?>
           </div>
         </div>
       </a>
     <?php endforeach; ?>
-    <div class="legend mt-2"><span><i style="background:var(--red)"></i>Occupied</span><span><i style="background:var(--amber)"></i>Reserved now</span><span><i style="background:var(--free)"></i>Free</span></div>
   </section>
   <aside class="search-map"><div id="map"></div></aside>
 </div>

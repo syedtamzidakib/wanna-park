@@ -36,6 +36,17 @@ function availability_label(array $stats, bool $open = true): string
     return '<span class="avail ' . $cls . '"><i></i>' . e($text) . '</span>';
 }
 
+/** Availability for the time the driver asked for (search results). */
+function window_label(array $w): string
+{
+    if (!$w['open']) {
+        return '<span class="avail closed"><i></i>Closed at this time</span>';
+    }
+    $n = (int) $w['free'];
+    $cls = $n === 0 ? 'full' : ($n <= 3 ? 'low' : '');
+    return '<span class="avail ' . $cls . '"><i></i>' . ($n === 0 ? 'Full at this time' : $n . ' free at this time') . '</span>';
+}
+
 /** "Car ৳50/h · Motorcycle ৳20/h" — needs Facility::RATE_COLUMNS in the query. */
 function price_label(array $f): string
 {
@@ -114,8 +125,8 @@ function booking_row(array $b): string
         . '<div class="grow"><a class="cell-main" href="' . e($href) . '">' . e($b['facility_name']) . ' · ' . e($b['slot_code']) . '</a>'
         . '<div class="cell-sub">' . e(fmt_time($b['start_time'])) . ' – ' . e(fmt_time($b['end_time'])) . ' · <span class="mono">' . e($b['booking_code']) . '</span></div>'
         . '<div class="mt-1"><span class="plate plate-sm">' . e($b['registration_number']) . '</span></div></div>'
-        . '<div class="text-right"><div>' . status_badge($b['status']) . '</div><div class="small muted mt-1">' . e(money($b['total_amount'])) . '</div></div>'
-        . '<div class="row">' . $extra . '<a class="btn btn-ghost btn-icon" href="' . e($href) . '" aria-label="Open booking">' . icon('chevron-right', 18) . '</a></div>'
+        . '<div class="text-right booking-state"><div>' . status_badge($b['status']) . '</div><div class="small muted mt-1">' . e(money($b['total_amount'])) . '</div></div>'
+        . '<div class="row booking-go">' . $extra . '<a class="btn btn-ghost btn-icon" href="' . e($href) . '" aria-label="Open booking">' . icon('chevron-right', 18) . '</a></div>'
         . '</div>';
 }
 

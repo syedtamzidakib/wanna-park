@@ -51,13 +51,6 @@ $firstName = explode(' ', $user['full_name'])[0];
   </section>
 <?php endforeach; ?>
 
-<div class="grid grid-4 mb-3">
-  <?= stat_tile('ticket', 'Total bookings', (string) (int) $stats['total']) ?>
-  <?= stat_tile('check-circle', 'Completed', (string) (int) $stats['completed']) ?>
-  <?= stat_tile('clock', 'Hours parked', (string) round(((int) $stats['minutes']) / 60)) ?>
-  <?= stat_tile('wallet', 'Total spent', e(money($stats['spent']))) ?>
-</div>
-
 <div class="grid grid-main">
   <div class="stack">
     <section class="card">
@@ -65,6 +58,12 @@ $firstName = explode(' ', $user['full_name'])[0];
       <?php if (!$upcoming): ?><?= empty_state('calendar', 'Nothing booked yet', 'Find a car park near where you are going.', '<a class="btn" href="' . e(url('search.php')) . '">Book parking</a>') ?><?php endif; ?>
       <?php foreach ($upcoming as $b) { echo booking_row($b); } ?>
     </section>
+    <div class="grid grid-4">
+      <?= stat_tile('ticket', 'Total bookings', (string) (int) $stats['total']) ?>
+      <?= stat_tile('check-circle', 'Completed', (string) (int) $stats['completed']) ?>
+      <?= stat_tile('clock', 'Hours parked', (string) round(((int) $stats['minutes']) / 60)) ?>
+      <?= stat_tile('wallet', 'Total spent', e(money($stats['spent']))) ?>
+    </div>
     <section class="card">
       <div class="card-head"><h3>Recent</h3><a class="small link" href="<?= e(url('customer/bookings.php', ['tab' => 'history'])) ?>">History</a></div>
       <?php if (!$recent): ?><p class="muted mb-0">No past bookings.</p><?php endif; ?>

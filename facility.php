@@ -42,6 +42,7 @@ $selectedVehicle = input_int('vehicle', $vehicles ? (int) $vehicles[0]['id'] : 0
 page_title($facility['name']);
 $navActive = 'search';
 $withMap = true;
+$bodyClass = 'has-book-bar';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
@@ -64,25 +65,76 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <div class="facility-hero">
+  <div class="grid grid-main facility-layout mt-3 mb-4">
+  <div class="facility-hero<?= empty($facility['image_path']) ? ' no-photo' : '' ?>">
     <?= facility_thumb($facility) ?>
     <div class="mini-map"><div id="map"></div></div>
   </div>
 
-  <div class="grid grid-main mb-4">
-    <div class="stack">
-      <section class="card">
-        <div class="card-head"><div><h2>Live capacity</h2><p class="card-sub">Updated from sensors and bookings · <?= e(fmt_time(now())) ?></p></div><?= availability_label($stats, Facility::isOpenNow($facility)) ?></div>
-        <div class="capacity-grid">
-          <div><strong><?= (int) $stats['total'] ?></strong><span>Total spaces</span></div>
-          <div><strong><?= (int) $stats['reservable'] ?></strong><span>Bookable online</span></div>
-          <div><strong><?= (int) $stats['occupied'] ?></strong><span>Occupied now (<?= (int) $stats['occupancy_pct'] ?>%)</span></div>
-          <div><strong style="color:var(--free-ink)"><?= (int) $stats['available'] ?></strong><span>Free to book now</span></div>
-        </div>
-        <div class="mt-2"><?= capacity_meter($stats) ?></div>
-        <p class="hint">Total capacity includes staff, emergency and walk-in spaces that cannot be booked online.</p>
-      </section>
+    <aside class="book-panel">
+        <form class="card book-form" method="post" action="<?= e(url('customer/book.php')) ?>" id="book-form">
+          <?= csrf_field() ?>
+          <input type="hidden" name="facility_id" value="<?= $fid ?>">
+          <input type="hidden" name="slot_id" id="slot_id" value="">
+          <div class="book-part book-when">
+          <h2>When are you parking?</h2>
+          <div class="form-row">
+            <div class="field"><label for="date">Date</label><input class="input" type="date" id="date" name="date" value="<?= e($date) ?>" min="<?= e(now()->format('Y-m-d')) ?>" max="<?= e(now()->modify('+' . Setting::int('max_advance_days') . ' days')->format('Y-m-d')) ?>"></div>
+            <div class="field"><label for="start">Arrive at</label><input class="input" type="time" id="start" name="start" step="300" value="<?= e($start) ?>"></div>
+          </div>
+          <div class="field"><label for="duration">How long?</label>
+            <select class="input" id="duration" name="duration">
+              <?php foreach (duration_options() as $m => $l): ?><option value="<?= $m ?>" <?= $m === $duration ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>
+            </select>
+          </div>
+          <?php if ($user && $user['role'] === 'customer'): ?>
+            <?php if ($vehicles): ?>
+              <div class="field"><label for="vehicle_id">Vehicle</label>
+                <select class="input" id="vehicle_id" name="vehicle_id">
+                  <?php foreach ($vehicles as $v): ?><option value="<?= (int) $v['id'] ?>" <?= (int) $v['id'] === $selectedVehicle ? 'selected' : '' ?>><?= e(Vehicle::describe($v)) ?> (<?= e(vehicle_type_label($v['vehicle_type'])) ?><?= $v['is_ev'] ? ', EV' : '' ?>)</option><?php endforeach; ?>
+                </select>
+              </div>
+            <?php else: ?>
+              <div class="alert alert-warning"><?= icon('car', 18) ?><div>Add a vehicle first — every booking is linked to a plate number. <a class="link" data-keep="customer/vehicles.php" href="<?= e(url('customer/vehicles.php', ['return' => 'facility.php?id=' . $fid])) ?>">Add vehicle</a></div></div>
+            <?php endif; ?>
+          <?php endif; ?>
 
+          </div>
+          <div class="book-part book-sum">
+          <div class="selected-slot" id="selected-slot">
+            <span class="vehicle-icon"><?= icon('parking', 22) ?></span>
+            <div class="grow"><div class="code" id="sel-code">No space selected</div><div class="muted small" id="sel-type">Tap a green space on the map</div></div>
+          </div>
+          <div class="quote mb-2" id="quote" hidden>
+            <div class="quote-row"><span id="q-rate"></span><span id="q-billed"></span></div>
+            <div class="quote-row quote-total"><span>Total</span><span id="q-total"></span></div>
+            <p class="hint mb-0">Billed in <?= Setting::int('billing_block_minutes') ?>-minute blocks · price set by the car park.</p>
+          </div>
+
+          <?php if (!$user): ?>
+            <a class="btn btn-lg btn-block book-go" id="book-link" data-short="Log in to book" data-keep="login.php" href="<?= e(url('login.php', ['return' => 'facility.php?id=' . $fid])) ?>">Log in to book</a>
+            <p class="hint text-center">No account? <a class="link" data-keep="register.php" href="<?= e(url('register.php', ['return' => 'facility.php?id=' . $fid])) ?>">Sign up free</a></p>
+          <?php elseif ($user['role'] !== 'customer'): ?>
+            <div class="alert alert-info"><?= icon('info', 18) ?><div>You are signed in as a <?= e($user['role']) ?>. Use a customer account to make bookings.</div></div>
+          <?php elseif (!$vehicles): ?>
+            <a class="btn btn-brand btn-lg btn-block book-go" id="book-link" data-short="Add vehicle" data-keep="customer/vehicles.php" href="<?= e(url('customer/vehicles.php', ['return' => 'facility.php?id=' . $fid])) ?>">Add your vehicle to continue</a>
+          <?php else: ?>
+            <button class="btn btn-brand btn-lg btn-block book-go" type="submit" id="book-btn" disabled>Continue to payment</button>
+            <p class="hint text-center">The space is held for <?= Setting::int('payment_hold_minutes') ?> minutes while you pay.</p>
+          <?php endif; ?>
+          </div>
+        </form>
+      <div class="card mt-2 price-card">
+        <h3>Prices</h3>
+        <table class="rate-table">
+          <?php foreach ($rates as $type => $rate): if (in_array($type, Slot::NON_BOOKABLE_TYPES, true)) { continue; } ?>
+            <tr><td><?= icon(slot_type_icon($type), 14) ?> <?= e(slot_type_label($type)) ?> <span class="muted small">· <?= (int) ($slotTypeCounts[$type] ?? 0) ?> spaces</span></td><td><?= e(money($rate)) ?>/h</td></tr>
+          <?php endforeach; ?>
+        </table>
+        <p class="hint">Grace period <?= Setting::int('grace_period_minutes') ?> min · free cancellation until <?= Setting::int('free_cancel_hours') ?>h before · overstay <?= e(Setting::get('overstay_rate_multiplier')) ?>× rate.</p>
+      </div>
+    </aside>
+    <div class="stack">
       <section class="card" id="slots">
         <div class="card-head">
           <div><h2>Choose your space</h2><p class="card-sub" id="window-label">Pick a time to see which spaces are free.</p></div>
@@ -103,13 +155,12 @@ require __DIR__ . '/includes/header.php';
         </div>
       </section>
 
-      <?php if ($facility['description']): ?>
-      <section class="card"><h2>About this car park</h2><p class="mb-0"><?= nl2br(e($facility['description'])) ?></p>
+      <section class="card about-card"><h2>About this car park</h2><?php if ($facility['description']): ?><p><?= nl2br(e($facility['description'])) ?></p><?php endif; ?>
+        <p class="muted small mb-0"><?= icon('radio', 14) ?> Live from sensors at <?= e(fmt_time(now())) ?>: <?= (int) $stats['occupied'] ?> of <?= (int) $stats['total'] ?> spaces have a car in them.</p>
         <?php if ($amenities): ?><div class="amenities mt-2"><?php foreach ($amenities as $a): ?><span class="tag"><?= icon(['cctv' => 'cctv', 'security_guard' => 'shield', 'covered' => 'umbrella', 'ev_charging' => 'plug', 'wheelchair_access' => 'accessible', 'washroom' => 'droplet', 'lift' => 'elevator', 'car_wash' => 'droplet', 'valet' => 'key', 'open_24h' => 'clock'][$a] ?? 'check', 14) ?> <?= e(amenity_label($a)) ?></span><?php endforeach; ?></div><?php endif; ?>
       </section>
-      <?php endif; ?>
 
-      <section class="card">
+      <section class="card reviews-card">
         <div class="card-head"><h2>Reviews</h2><?php if ($rating['avg'] !== null): ?><span><?= stars($rating['avg'], 16) ?></span><?php endif; ?></div>
         <?php if (!$reviews): ?><p class="muted mb-0">No reviews yet. Customers can review after a completed booking.</p><?php endif; ?>
         <div class="divider-list">
@@ -122,72 +173,18 @@ require __DIR__ . '/includes/header.php';
         </div>
       </section>
     </div>
-
-    <aside class="book-panel">
-      <div class="card">
-        <h2>Reserve a space</h2>
-        <form method="post" action="<?= e(url('customer/book.php')) ?>" id="book-form">
-          <?= csrf_field() ?>
-          <input type="hidden" name="facility_id" value="<?= $fid ?>">
-          <input type="hidden" name="slot_id" id="slot_id" value="">
-          <div class="form-row">
-            <div class="field"><label for="date">Date</label><input class="input" type="date" id="date" name="date" value="<?= e($date) ?>" min="<?= e(now()->format('Y-m-d')) ?>" max="<?= e(now()->modify('+' . Setting::int('max_advance_days') . ' days')->format('Y-m-d')) ?>"></div>
-            <div class="field"><label for="start">Arrive at</label><input class="input" type="time" id="start" name="start" step="300" value="<?= e($start) ?>"></div>
-          </div>
-          <div class="field"><label for="duration">How long?</label>
-            <select class="input" id="duration" name="duration">
-              <?php foreach (duration_options() as $m => $l): ?><option value="<?= $m ?>" <?= $m === $duration ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>
-            </select>
-          </div>
-          <?php if ($user && $user['role'] === 'customer'): ?>
-            <?php if ($vehicles): ?>
-              <div class="field"><label for="vehicle_id">Vehicle</label>
-                <select class="input" id="vehicle_id" name="vehicle_id">
-                  <?php foreach ($vehicles as $v): ?><option value="<?= (int) $v['id'] ?>" <?= (int) $v['id'] === $selectedVehicle ? 'selected' : '' ?>><?= e(Vehicle::describe($v)) ?> (<?= e(vehicle_type_label($v['vehicle_type'])) ?><?= $v['is_ev'] ? ', EV' : '' ?>)</option><?php endforeach; ?>
-                </select>
-              </div>
-            <?php else: ?>
-              <div class="alert alert-warning"><?= icon('car', 18) ?><div>Add a vehicle first — every booking is linked to a plate number. <a class="link" href="<?= e(url('customer/vehicles.php', ['return' => 'facility.php?id=' . $fid])) ?>">Add vehicle</a></div></div>
-            <?php endif; ?>
-          <?php endif; ?>
-
-          <div class="selected-slot" id="selected-slot">
-            <span class="vehicle-icon"><?= icon('parking', 22) ?></span>
-            <div class="grow"><div class="code" id="sel-code">No space selected</div><div class="muted small" id="sel-type">Tap a green space on the map</div></div>
-          </div>
-          <div class="quote mb-2" id="quote" hidden>
-            <div class="quote-row"><span id="q-rate"></span><span id="q-billed"></span></div>
-            <div class="quote-row quote-total"><span>Total</span><span id="q-total"></span></div>
-            <p class="hint mb-0">Billed in <?= Setting::int('billing_block_minutes') ?>-minute blocks · price set by the car park.</p>
-          </div>
-
-          <?php if (!$user): ?>
-            <a class="btn btn-lg btn-block" href="<?= e(url('login.php')) ?>">Log in to book</a>
-            <p class="hint text-center">No account? <a class="link" href="<?= e(url('register.php')) ?>">Sign up free</a></p>
-          <?php elseif ($user['role'] !== 'customer'): ?>
-            <div class="alert alert-info"><?= icon('info', 18) ?><div>You are signed in as a <?= e($user['role']) ?>. Use a customer account to make bookings.</div></div>
-          <?php else: ?>
-            <button class="btn btn-brand btn-lg btn-block" type="submit" id="book-btn" disabled>Continue to payment</button>
-            <p class="hint text-center">The space is held for <?= Setting::int('payment_hold_minutes') ?> minutes while you pay.</p>
-          <?php endif; ?>
-        </form>
-      </div>
-      <div class="card mt-2">
-        <h3>Prices</h3>
-        <table class="rate-table">
-          <?php foreach ($rates as $type => $rate): if (in_array($type, Slot::NON_BOOKABLE_TYPES, true)) { continue; } ?>
-            <tr><td><?= icon(slot_type_icon($type), 14) ?> <?= e(slot_type_label($type)) ?> <span class="muted small">· <?= (int) ($slotTypeCounts[$type] ?? 0) ?> spaces</span></td><td><?= e(money($rate)) ?>/h</td></tr>
-          <?php endforeach; ?>
-        </table>
-        <p class="hint">Grace period <?= Setting::int('grace_period_minutes') ?> min · free cancellation until <?= Setting::int('free_cancel_hours') ?>h before · overstay <?= e(Setting::get('overstay_rate_multiplier')) ?>× rate.</p>
-      </div>
-    </aside>
   </div>
 </div>
+<?php if (!$user || $user['role'] === 'customer'): ?>
+<div class="book-bar" id="book-bar">
+  <div class="grow"><strong id="bar-title">Pick a space</strong><span id="bar-sub">Tap a green space on the map</span></div>
+  <button class="btn btn-brand" type="button" id="bar-go">See spaces</button>
+</div>
+<?php endif; ?>
 <?php
 $scripts = ['vendor/leaflet/leaflet.js', 'js/booking.js'];
 $inlineScript = '<script>document.addEventListener("DOMContentLoaded",function(){
 var m=WP.map(document.getElementById("map"),{zoom:16,center:[' . (float) $facility['latitude'] . ',' . (float) $facility['longitude'] . ']});
-if(m){WP.marker(m,' . (float) $facility['latitude'] . ',' . (float) $facility['longitude'] . ',' . (int) $stats['available'] . ',"",' . json_encode('<strong>' . e($facility['name']) . '</strong>') . ');}
-WPBooking.init({facility:' . $fid . '});});</script>';
+if(m){WP.marker(m,' . (float) $facility['latitude'] . ',' . (float) $facility['longitude'] . ',"P","",' . json_encode('<strong>' . e($facility['name']) . '</strong>') . ',"Here");}
+WPBooking.init({facility:' . $fid . ',slot:' . input_int('slot') . '});});</script>';
 require __DIR__ . '/includes/footer.php';

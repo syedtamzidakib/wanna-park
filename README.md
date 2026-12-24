@@ -74,7 +74,7 @@ Run from the project folder (on Windows use `C:\xampp\php\php.exe` instead of `p
 ```bash
 php tests/run.php
 ```
-Runs the automated tests (48 checks) against a temporary `wanna_park_test` database that is created and dropped automatically. Your demo data is not touched.
+Runs the automated tests (50 checks) against a temporary `wanna_park_test` database that is created and dropped automatically. Your demo data is not touched.
 
 ```bash
 php tools/simulate.php 1

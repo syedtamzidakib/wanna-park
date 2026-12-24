@@ -4,11 +4,12 @@
   var ICONS = { ev: '⚡', accessible: '♿', motorcycle: '🏍', vip: '★', family: '👪', staff: '🔑', emergency: '✚' };
 
   var WPBooking = window.WPBooking = {
-    state: { facility: 0, slots: [], selected: null, floor: null, reqId: 0 },
+    state: { facility: 0, slots: [], selected: null, want: 0, floor: null, reqId: 0 },
 
     init: function (opts) {
       var s = this.state;
       s.facility = opts.facility;
+      s.want = opts.slot || 0; // a space picked before logging in
       var firstFloor = document.querySelector('#floor-tabs button');
       s.floor = firstFloor ? firstFloor.getAttribute('data-floor') : null;
       ['date', 'start', 'duration', 'vehicle_id'].forEach(function (id) {
@@ -17,8 +18,7 @@
       });
       document.querySelectorAll('#floor-tabs button').forEach(function (b) {
         b.addEventListener('click', function () {
-          s.floor = b.getAttribute('data-floor');
-          document.querySelectorAll('#floor-tabs button').forEach(function (x) { x.classList.toggle('active', x === b); });
+          WPBooking.showFloor(b.getAttribute('data-floor'));
           WPBooking.render();
         });
       });
@@ -36,7 +36,28 @@
       form.addEventListener('submit', function (e) {
         if (!document.getElementById('slot_id').value) { e.preventDefault(); WP.toast('Pick a green space first.', 'error'); }
       });
+      var go = document.getElementById('bar-go');
+      if (go) {
+        go.addEventListener('click', function () {
+          if (!s.selected) { document.getElementById('slots').scrollIntoView({ behavior: 'smooth' }); return; }
+          (document.getElementById('book-btn') || document.getElementById('book-link')).click();
+        });
+      }
       this.load();
+    },
+
+    showFloor: function (floor) {
+      this.state.floor = floor;
+      document.querySelectorAll('#floor-tabs button').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-floor') === floor); });
+    },
+
+    /* Log in / sign up / add vehicle links bring the driver back to this car park, time and space. */
+    keepLinks: function () {
+      var val = function (id) { return document.getElementById(id).value; }, x = this.state.selected;
+      var back = 'facility.php?id=' + this.state.facility + '&date=' + val('date') + '&start=' + val('start') + '&duration=' + val('duration') + (x ? '&slot=' + x.id : '');
+      document.querySelectorAll('[data-keep]').forEach(function (a) {
+        a.href = WP.url(a.getAttribute('data-keep') + '?return=' + encodeURIComponent(back));
+      });
     },
 
     params: function () {
@@ -53,7 +74,7 @@
       WP.api('api/availability.php?' + this.params()).then(function (r) {
         if (id !== s.reqId) { return; }
         var warn = document.getElementById('warnings');
-        if (!r.ok) { warn.innerHTML = '<div class="alert alert-error">' + WP.esc(r.error) + '</div>'; s.slots = []; WPBooking.render(); return; }
+        if (!r.ok) { warn.innerHTML = '<div class="alert alert-error">' + WP.esc(r.error) + '</div>'; s.slots = []; s.selected = null; WPBooking.render(); return; }
         warn.innerHTML = (r.warnings || []).map(function (w) { return '<div class="alert alert-warning">' + WP.esc(w) + '</div>'; }).join('');
         s.slots = r.slots;
         s.window = r.window;
@@ -66,6 +87,12 @@
           var still = s.slots.filter(function (x) { return x.id === s.selected.id && x.state === 'available'; })[0];
           s.selected = still || null;
           if (!still) { WP.toast('Your selected space is not free for the new time — please pick another.', 'info'); }
+        }
+        if (s.want) {
+          var picked = s.slots.filter(function (x) { return x.id === s.want; })[0];
+          s.want = 0;
+          if (picked && picked.state === 'available') { s.selected = picked; WPBooking.showFloor(picked.floor); }
+          else if (picked) { WP.toast('Space ' + picked.code + ' is not available for this booking. Please pick another.', 'info'); }
         }
         WPBooking.render();
       });
@@ -122,6 +149,14 @@
         document.getElementById('q-billed').textContent = s.window.billed_label;
         document.getElementById('q-total').textContent = WP.money(x.price);
       } else { q.hidden = true; }
+      var bar = document.getElementById('book-bar'), link = document.getElementById('book-link');
+      if (bar) {
+        bar.classList.toggle('has-slot', !!x);
+        document.getElementById('bar-title').textContent = x ? x.code + ' · ' + WP.money(x.price) : 'Pick a space';
+        document.getElementById('bar-sub').textContent = x && s.window ? s.window.label : 'Tap a green space on the map';
+        document.getElementById('bar-go').textContent = !x ? 'See spaces' : (link ? link.getAttribute('data-short') : 'Continue');
+      }
+      this.keepLinks();
       if (btn) { btn.disabled = !x; btn.textContent = x ? 'Continue to payment · ' + WP.money(x.price) : 'Continue to payment'; }
     }
   };

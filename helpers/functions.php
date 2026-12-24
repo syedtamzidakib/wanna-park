@@ -408,6 +408,27 @@ function parse_window(?string $date, ?string $start, $duration): array
     return [$s, $s->modify("+{$minutes} minutes")];
 }
 
+/** The time window asked for in the URL, or the next two hours when it is missing, invalid or already over. */
+function requested_window(): array
+{
+    try {
+        [$s, $e] = parse_window(input('date'), input('start'), input('duration', 120));
+        if ($s >= now()->modify('-5 minutes')) {
+            return [$s, $e];
+        }
+    } catch (DomainException $ex) {
+        // fall through to the default
+    }
+    $s = round_up_quarter(now()->modify('+30 minutes'));
+    return [$s, $s->modify('+2 hours')];
+}
+
+/** Where to go after logging in, signing up or adding a vehicle. Only our own car-park page is allowed (no open redirect). */
+function safe_return($path): string
+{
+    return is_string($path) && preg_match('/^facility\.php\?id=\d+(&[\w=&:%-]*)?\z/', $path) ? $path : '';
+}
+
 /** Duration options for selects: minutes => label */
 function duration_options(): array
 {
