@@ -136,7 +136,7 @@ require __DIR__ . '/includes/header.php';
       <div class="section-head mb-0"><h2>Popular car parks in Sylhet</h2><p>Availability updates live from each car park's sensors.</p></div>
       <a class="btn btn-outline" href="<?= e(url('search.php')) ?>">See all on the map <?= icon('arrow-right', 16) ?></a>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-2 popular">
       <?php foreach (array_slice($facilities, 0, 4) as $f): ?>
         <a class="facility-card" href="<?= e(url('facility.php', ['id' => $f['id']])) ?>">
           <?= facility_thumb($f) ?>
@@ -165,7 +165,7 @@ require __DIR__ . '/includes/header.php';
       <span class="eyebrow"><?= icon('radio', 14) ?> Smart parking layer</span>
       <h2 style="font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-0.035em">A booking says a slot is yours.<br>A sensor says a car is actually there.</h2>
       <p class="muted" style="font-size:1.0625rem">Wanna Park tracks both, separately. When they disagree — a stranger in your reserved space, a car that overstayed, someone who left without checking out — the car park sees it instantly and can act.</p>
-      <ul class="check-list">
+      <ul class="check-list wide-only">
         <li><?= icon('check-circle', 18) ?> <span>One LoRa sensor per space reports occupancy, battery and signal.</span></li>
         <li><?= icon('check-circle', 18) ?> <span>Live occupancy dashboards and discrepancy alerts for partners.</span></li>
         <li><?= icon('check-circle', 18) ?> <span>Hardware-ready: the simulator speaks the same 4-byte LoRa frame a real gateway would send.</span></li>
@@ -192,7 +192,7 @@ require __DIR__ . '/includes/header.php';
     <div>
       <h2 style="font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-0.035em">Own a car park? Fill it smarter.</h2>
       <p class="muted" style="font-size:1.0625rem">Shopping complexes, hospitals, hotels and offices use Wanna Park to sell spaces in advance, check drivers in with a scan and see occupancy floor by floor. You keep <?= 100 - Setting::int('platform_commission_percent') ?>% of every booking.</p>
-      <ul class="check-list">
+      <ul class="check-list wide-only">
         <li><?= icon('check', 18) ?> Decide which spaces are bookable — keep staff, VIP and emergency bays separate</li>
         <li><?= icon('check', 18) ?> Set your own hourly price for each slot type</li>
         <li><?= icon('check', 18) ?> QR check-in, overstay charges and reports built in</li>

@@ -180,6 +180,40 @@
       });
     });
 
+    // Tables: on phones every row becomes a small card (labels come from the header row); long lists open 20 rows at a time
+    document.querySelectorAll('.table').forEach(function (t) {
+      var labels = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      var rows = [].slice.call(t.querySelectorAll('tbody tr')), step = +t.getAttribute('data-rows') || 20;
+      if (!labels.length) { return; }
+      rows.forEach(function (tr) {
+        [].forEach.call(tr.children, function (td, i) {
+          var action = !labels[i] || labels[i] === 'Actions';
+          td.setAttribute('data-label', action ? '' : labels[i]);
+          td.classList.toggle('cell-actions', action);
+          td.classList.toggle('is-empty', !td.textContent.trim() && !td.querySelector('input:not([type=hidden]),select,button,a,svg,.meter'));
+        });
+      });
+      t.classList.add('is-ready');
+      t.classList.toggle('is-wide', labels.length > 7);
+      if (rows.length <= step + 3) { return; }
+      rows.slice(step).forEach(function (tr) { tr.classList.add('is-more'); });
+      var bar = document.createElement('div'), more = document.createElement('button');
+      var label = function () {
+        var left = t.querySelectorAll('.is-more').length;
+        more.textContent = left > step ? 'Show ' + step + ' more (' + left + ' left)' : 'Show the last ' + left;
+      };
+      bar.className = 'table-more';
+      more.type = 'button';
+      more.className = 'btn btn-outline';
+      more.addEventListener('click', function () {
+        [].slice.call(t.querySelectorAll('.is-more'), 0, step).forEach(function (tr) { tr.classList.remove('is-more'); });
+        if (t.querySelector('.is-more')) { label(); } else { bar.remove(); }
+      });
+      label();
+      bar.appendChild(more);
+      t.parentNode.insertAdjacentElement('afterend', bar);
+    });
+
     // Auto-submit filters
     document.querySelectorAll('[data-autosubmit]').forEach(function (el) {
       el.addEventListener('change', function () { el.form.submit(); });

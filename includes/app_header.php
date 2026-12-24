@@ -3,12 +3,12 @@
  * Dashboard layout (customer / partner / admin). Set $active to the current nav key.
  */
 $user = current_user();
-$role = $user['role'];
+$wpRole = $user['role'];
 $active = $active ?? '';
 $wpTitle = $GLOBALS['page_title'] ?? 'Dashboard';
 $unread = NotificationService::unreadCount((int) $user['id']);
 $wpNav = [];
-if ($role === 'customer') {
+if ($wpRole === 'customer') {
     $wpNav = [
         ['dashboard', 'customer/dashboard.php', 'home', 'Overview'],
         ['find', 'search.php', 'search', 'Find parking'],
@@ -20,7 +20,7 @@ if ($role === 'customer') {
         ['notifications', 'customer/notifications.php', 'bell', 'Notifications', $unread],
         ['profile', 'customer/profile.php', 'user', 'Profile'],
     ];
-} elseif ($role === 'partner') {
+} elseif ($wpRole === 'partner') {
     $wpPartnerRow = Partner::forUser((int) $user['id']);
     $wpApproved = $wpPartnerRow && $wpPartnerRow['status'] === 'approved';
     $wpNav = [['dashboard', 'partner/dashboard.php', 'home', 'Overview']];
@@ -54,7 +54,7 @@ if ($role === 'customer') {
         ['notifications', 'admin/notifications.php', 'bell', 'Notifications', $unread],
     ];
 }
-$wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin' => 'Administrator'][$role];
+$wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin' => 'Administrator'][$wpRole];
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,7 +69,7 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 <meta name="base-url" content="<?= e(base_url()) ?>">
 </head>
-<body class="app role-<?= e($role) ?>">
+<body class="app role-<?= e($wpRole) ?>">
 <?= public_demo_notice() ?>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
@@ -95,10 +95,10 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
       <button class="btn btn-ghost btn-icon side-toggle" type="button" data-toggle-side aria-label="Open menu"><?= icon('menu', 20) ?></button>
       <h1><?= e($wpTitle) ?></h1>
       <div class="right">
-        <?php if ($role === 'customer'): ?><a class="btn btn-brand btn-sm hide-sm" href="<?= e(url('search.php')) ?>"><?= icon('plus', 16) ?> Book parking</a><?php endif; ?>
-        <?php if ($role === 'partner' && !empty($wpApproved)): ?><a class="btn btn-sm hide-sm" href="<?= e(url('partner/checkin.php')) ?>"><?= icon('scan', 16) ?> Check-in</a><?php endif; ?>
+        <?php if ($wpRole === 'customer'): ?><a class="btn btn-brand btn-sm hide-sm" href="<?= e(url('search.php')) ?>"><?= icon('plus', 16) ?> Book parking</a><?php endif; ?>
+        <?php if ($wpRole === 'partner' && !empty($wpApproved)): ?><a class="btn btn-sm hide-sm" href="<?= e(url('partner/checkin.php')) ?>"><?= icon('scan', 16) ?> Check-in</a><?php endif; ?>
         <?= theme_toggle() ?>
-        <a class="bell" href="<?= e(url($role . '/notifications.php')) ?>" aria-label="Notifications"><?= icon('bell', 20) ?><?php if ($unread): ?><span class="dot"><?= $unread > 9 ? '9+' : (int) $unread ?></span><?php endif; ?></a>
+        <a class="bell" href="<?= e(url($wpRole . '/notifications.php')) ?>" aria-label="Notifications"><?= icon('bell', 20) ?><?php if ($unread): ?><span class="dot"><?= $unread > 9 ? '9+' : (int) $unread ?></span><?php endif; ?></a>
       </div>
     </header>
     <?php require __DIR__ . '/flash.php'; ?>

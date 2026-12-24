@@ -220,6 +220,9 @@ select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://ww
 .table tr:last-child td { border-bottom: 0; }
 .table tbody tr:hover td { background: var(--bg-softer); }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-more { padding: 14px; text-align: center; border-top: 1px solid var(--line); }
+@media screen { .table .is-more { display: none; } }
+@media print { .table-more { display: none; } }
 .cell-main { font-weight: 600; }
 .cell-sub { color: var(--muted); font-size: .8125rem; }
 
@@ -689,6 +692,7 @@ dialog.modal::backdrop { background: rgba(11,11,12,.5); }
   .facility-hero .mini-map { min-height: 200px; }
   .search-map { height: 220px; }
   /* Shorter home page */
+  .wide-only, .popular > :nth-child(n+3) { display: none; }
   .home .stats-strip, .home .live-overlay, .service.is-soon { display: none; }
   .home .live-map { min-height: 330px; }
   .section-head { margin-bottom: 20px; }
@@ -724,7 +728,35 @@ dialog.modal::backdrop { background: rgba(11,11,12,.5); }
   .lot-row { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   .table th, .table td { padding: 10px; }
   .page-head h1 { font-size: 1.35rem; }
+  .tabs a { padding: 10px 9px; font-size: .85rem; }
+  .app-content .btn-sm { height: 40px; }
+  .app-content .btn-sm.btn-icon { width: 40px; }
+  /* Filters: search on its own line, the rest in two neat columns */
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .input-icon { grid-column: 1 / -1; min-width: 0 !important; }
+  .filters .input { width: 100%; min-width: 0; }
+  .filters .btn { width: 100%; height: 40px; }
   .flash-stack { top: calc(var(--nav-h) + 8px); right: 8px; }
+}
+
+/* Phones: a table row is a card, so nothing is cut off and nobody has to swipe sideways */
+@media screen and (max-width: 760px) {
+  .table.is-ready, .table.is-ready tbody { display: block; }
+  .table.is-ready thead { display: none; }
+  .table.is-ready tr:not(.is-more) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .table.is-wide tr:not(.is-more) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .table.is-ready tr:last-child { border-bottom: 0; }
+  .table.is-ready td.cell-actions .btn { vertical-align: middle; }
+  .card:not(.card-flush) > .table-wrap .table.is-ready tr { padding: 14px 0; }
+  .table.is-ready td { display: block; min-width: 0 !important; max-width: none !important; padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .table.is-ready tbody tr:hover td { background: none; }
+  .table.is-ready td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font: 600 .72rem/1.4 var(--font); }
+  .table.is-ready td:first-child::before, .table.is-ready td.cell-actions::before { display: none; }
+  .table.is-ready td:first-child, .table.is-ready td.cell-actions, .table.is-ready td[data-label="Details"], .table.is-ready td:has(.plate) { grid-column: 1 / -1; }
+  .table.is-ready td.is-empty { display: none; }
+  .table.is-ready .input { width: 100% !important; height: 42px; }
+  .table.is-ready td.cell-actions .row { justify-content: flex-start !important; flex-wrap: wrap; }
+  .table.is-ready td.cell-actions .btn-ghost { border-color: var(--line-2); }
 }
 
 /* Dark map look without a paid dark tile service: invert the free OpenStreetMap tiles. */

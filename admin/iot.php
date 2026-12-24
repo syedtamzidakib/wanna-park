@@ -55,7 +55,7 @@ require dirname(__DIR__) . '/includes/app_header.php';
   </section>
   <section class="card">
     <h3>Latest uplinks</h3>
-    <div class="table-wrap"><table class="table">
+    <div class="table-wrap"><table class="table" data-rows="6">
       <thead><tr><th>Time</th><th>Space</th><th>Payload</th><th>Reading</th><th>Radio</th></tr></thead>
       <tbody><?php foreach ($readings as $r): ?>
         <tr class="small"><td class="nowrap"><?= e(fmt_time($r['received_at'])) ?>:<?= e(dt($r['received_at'])->format('s')) ?></td><td><?= e($r['slot_code']) ?><div class="cell-sub"><?= e(label($r['source'])) ?></div></td>
