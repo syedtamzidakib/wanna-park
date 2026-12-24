@@ -20,6 +20,16 @@ Full illustrated steps, troubleshooting and the Git/GitHub commands are in **`do
 
 Database settings are in `config/database.php` (defaults: `127.0.0.1:3306`, user `root`, empty password, database `wanna_park`). To override without editing it, create `config/database.local.php` that returns an array with the keys you want to change.
 
+## Online demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/syedtamzidakib/wanna-park)
+
+The `deploy/` folder and `render.yaml` run the same code online on [Render](https://render.com)'s free plan: one container with Apache, PHP and MariaDB. **XAMPP does not use these files.**
+
+* The free server sleeps after 15 minutes without visitors, so the first visit can take a minute or more.
+* Demo data is reset whenever the server restarts and twice a day.
+* Online, photo uploads are off and the shared demo logins cannot be changed or suspended.
+
 ## Demo accounts
 
 | Role | Email | Password | Notes |

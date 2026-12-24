@@ -125,3 +125,16 @@ function stat_tile(string $iconName, string $labelText, string $value, string $f
     return '<div class="stat' . ($accent ? ' stat-accent' : '') . '"><div class="stat-label">' . icon($iconName, 16) . ' ' . e($labelText) . '</div>'
         . '<div class="stat-value">' . $value . '</div>' . ($foot !== '' ? '<div class="stat-foot">' . $foot . '</div>' : '') . '</div>';
 }
+
+/** Online demo: the shared demo logins must keep working for the next visitor. */
+function is_protected_demo_account(array $user): bool
+{
+    return config('public_demo') && substr((string) $user['email'], -15) === '@wannapark.test';
+}
+
+function public_demo_notice(): string
+{
+    return config('public_demo')
+        ? '<div class="demo-bar"><strong>Public demo.</strong> Everyone shares this data and it is reset regularly. Please don\'t enter real personal details or passwords.</div>'
+        : '';
+}

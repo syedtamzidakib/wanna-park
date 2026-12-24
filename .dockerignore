@@ -1,0 +1,7 @@
+.git
+.github
+docs
+config/database.local.php
+storage/logs/*.log
+uploads/facilities/*
+!uploads/facilities/.gitkeep

@@ -1,0 +1,29 @@
+# Builds the online demo exactly as the host does, then checks that it works.
+name: Online demo
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -f deploy/Dockerfile -t wanna-park .
+      - name: Start with the free plan's memory
+        run: |
+          docker run -d --name wp --memory=512m --memory-swap=512m -p 10000:10000 wanna-park
+          for i in $(seq 1 90); do curl -fs -o /dev/null http://localhost:10000/login.php && break; sleep 1; done
+          docker logs wp
+      - name: Check the website
+        run: bash deploy/smoke-test.sh http://localhost:10000
+      - name: Run the automated tests inside the container
+        run: docker exec wp php tests/run.php
+      - name: Memory used
+        if: always()
+        run: docker stats --no-stream wp; docker logs --tail 40 wp

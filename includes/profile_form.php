@@ -4,6 +4,10 @@ $errors = [];
 $pwErrors = [];
 if (is_post() && in_array(input('action'), ['profile', 'password'], true)) {
     csrf_verify();
+    if (is_protected_demo_account($user)) {
+        flash('error', 'Shared demo accounts cannot be changed online. Create your own account to try this.');
+        redirect(current_role() . '/profile.php');
+    }
     $uid = (int) $user['id'];
     if (input('action') === 'profile') {
         $data = ['full_name' => trim((string) input('full_name')), 'phone' => trim((string) input('phone'))];

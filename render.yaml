@@ -1,0 +1,16 @@
+# Online demo on Render's free plan (https://render.com). XAMPP does not use this file.
+services:
+  - type: web
+    name: wanna-park
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /login.php
+    envVars:
+      - key: WP_PUBLIC_DEMO
+        value: "1"
+      - key: WP_GATEWAY_KEY
+        generateValue: true

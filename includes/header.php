@@ -20,6 +20,7 @@ $unread = $user ? NotificationService::unreadCount((int) $user['id']) : 0;
 <meta name="base-url" content="<?= e(base_url()) ?>">
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
+<?= public_demo_notice() ?>
 <header class="topnav" id="topnav">
   <div class="container">
     <a class="brand" href="<?= e(url('index.php')) ?>" aria-label="Wanna Park home">

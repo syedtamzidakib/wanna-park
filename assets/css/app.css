@@ -267,6 +267,10 @@ html[data-theme="dark"] .theme-toggle .to-light { display: inline-block; }
 @media (max-width: 480px) { .topnav .container { gap: 10px; } .nav-right { gap: 4px; } }
 @media (max-width: 350px) { .topnav .brand { font-size: 0; } }
 
+/* Online demo notice */
+.demo-bar { background: #facc15; color: #0b0b0c; font-size: .8125rem; line-height: 1.4; text-align: center; padding: 7px 16px; }
+@media print { .demo-bar { display: none; } }
+
 /* Hero (home) */
 .hero { background: var(--bg); padding: 56px 0 64px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }

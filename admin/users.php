@@ -15,6 +15,10 @@ if (is_post()) {
         flash('error', 'You cannot suspend your own account.');
         redirect_back('admin/users.php');
     }
+    if ($action === 'suspend' && is_protected_demo_account($target)) {
+        flash('error', 'Shared demo accounts cannot be suspended online.');
+        redirect_back('admin/users.php');
+    }
     switch ($action) {
         case 'approve_partner':
         case 'reject_partner':

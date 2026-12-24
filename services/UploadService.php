@@ -17,6 +17,9 @@ final class UploadService
         if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
             return null;
         }
+        if (config('public_demo')) {
+            throw new DomainException('Photo uploads are turned off in the online demo.');
+        }
         if ($file['error'] !== UPLOAD_ERR_OK) {
             throw new DomainException('The photo could not be uploaded (error ' . (int) $file['error'] . ').');
         }

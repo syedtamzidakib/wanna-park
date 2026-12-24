@@ -70,6 +70,7 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
 <meta name="base-url" content="<?= e(base_url()) ?>">
 </head>
 <body class="app role-<?= e($role) ?>">
+<?= public_demo_notice() ?>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="<?= e(url('index.php')) ?>"><?= logo_mark() ?> Wanna Park</a>
