@@ -1,5 +1,9 @@
 # Wanna Park
 
+### [Open the live demo: wanna-park.onrender.com](https://wanna-park.onrender.com)
+
+*The free server sleeps when nobody is using it, so the first visit can take a minute or more.*
+
 **Smart Parking Reservation & Management Platform** · Metropolitan University, Department of CSE
 
 > *Book your parking before you arrive.* Customers reserve a specific parking space for a set time, parking partners run their car parks and gates, and administrators run the platform. Demo data is set in Sylhet, prices in ৳ BDT.
@@ -21,6 +25,8 @@ Full illustrated steps, troubleshooting and the Git/GitHub commands are in **`do
 Database settings are in `config/database.php` (defaults: `127.0.0.1:3306`, user `root`, empty password, database `wanna_park`). To override without editing it, create `config/database.local.php` that returns an array with the keys you want to change.
 
 ## Online demo
+
+**Live site:** <https://wanna-park.onrender.com>
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/syedtamzidakib/wanna-park)
 
