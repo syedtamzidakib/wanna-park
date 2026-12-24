@@ -72,7 +72,7 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
 <body class="app role-<?= e($role) ?>">
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="<?= e(url('index.php')) ?>"><span class="brand-mark">P</span> Wanna Park</a>
+    <a class="brand" href="<?= e(url('index.php')) ?>"><?= logo_mark() ?> Wanna Park</a>
     <div class="side-role"><?= e($wpRoleLabel) ?></div>
     <nav class="side-nav" aria-label="Dashboard">
       <?php foreach ($wpNav as $wpNavItem): [$wpKey, $wpHref, $wpIc, $wpText] = $wpNavItem; $wpCount = $wpNavItem[4] ?? 0; ?>

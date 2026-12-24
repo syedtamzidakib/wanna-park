@@ -128,7 +128,7 @@ Each page includes `includes/bootstrap.php`, which loads the configuration, star
 
 ## 4.4 User interface
 
-The design takes direction from Uber (black and white, very bold headlines, a search card front and centre, pill buttons), Pathao (local, friendly, mobile-first, prices in ৳) and Chargetrip (a dark map-centred technology panel). Wanna Park's own identity is **ink black with "Bay Green" `#00B86B`** (green means a free space). The same colour language is used everywhere: green available, amber reserved, red occupied, grey unavailable, violet discrepancy. The CSS is a hand-written design system (`assets/css/app.css`) with no framework, and every page was checked at desktop (1366 px) and phone (390 px) widths.
+The design takes direction from Uber (black and white, very bold headlines, a search card front and centre, pill buttons), Pathao (local, friendly, mobile-first, prices in ৳) and Chargetrip (a dark map-centred technology panel). Wanna Park's own identity is **ink black with yellow**: `#FACC15` in dark mode and a darker gold `#946800` in light mode, so text stays readable. The logo is a W drawn as parking bay lines with a car parked in it. The same colour language is used everywhere: green available, amber reserved, red occupied, grey unavailable, violet discrepancy. The CSS is a hand-written design system (`assets/css/app.css`) with no framework, and every page was checked at desktop (1366 px) and phone (390 px) widths.
 
 ![Home page](img/home.png)
 

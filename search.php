@@ -85,7 +85,7 @@ require __DIR__ . '/includes/header.php';
         </div>
       </a>
     <?php endforeach; ?>
-    <div class="legend mt-2"><span><i style="background:var(--red)"></i>Occupied</span><span><i style="background:var(--amber)"></i>Reserved now</span><span><i style="background:var(--brand)"></i>Free</span></div>
+    <div class="legend mt-2"><span><i style="background:var(--red)"></i>Occupied</span><span><i style="background:var(--amber)"></i>Reserved now</span><span><i style="background:var(--free)"></i>Free</span></div>
   </section>
   <aside class="search-map"><div id="map"></div></aside>
 </div>

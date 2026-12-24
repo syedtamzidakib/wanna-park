@@ -21,7 +21,7 @@ function facility_thumb(array $f): string
         $cars .= '<span class="car" style="left:' . $left . '%;top:' . $top . '%;background:' . $color . '"></span>';
     }
     $kind = isset($f['facility_type']) ? facility_type_label($f['facility_type']) : '';
-    return '<div class="facility-thumb"><div class="lot-art" aria-hidden="true"><span class="lane"></span>' . $cars . '<span class="p">P</span>'
+    return '<div class="facility-thumb"><div class="lot-art" aria-hidden="true"><span class="lane"></span>' . $cars . '' . logo_mark('p')
         . ($kind ? '<span class="kind">' . e($kind) . '</span>' : '') . '</div></div>';
 }
 

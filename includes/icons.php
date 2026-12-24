@@ -110,3 +110,9 @@ function icon(string $name, int $size = 20, string $class = ''): string
     $inner = WP_ICONS[$name] ?? WP_ICONS['info'];
     return '<svg class="icon' . ($class ? ' ' . $class : '') . '" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $inner . '</svg>';
 }
+
+/** Logo: a W whose strokes are the lines of a parking bay, with a car parked in it. Keep in step with assets/images/logo.svg. */
+function logo_mark(string $class = 'brand-mark'): string
+{
+    return '<span class="' . $class . '" aria-hidden="true"><svg viewBox="-5 -7 74 74"><path d="M9 16 19 48 32 37.5 45 48 55 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M22.5 24h5v5.5a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5zM36.5 24h5v5.5a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5z"/><path fill="currentColor" fill-rule="evenodd" d="M27.2 8h9.6a3 3 0 0 1 2.8 1.9l2.2 5.6a4 4 0 0 1 2.2 3.5v6a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2v-6a4 4 0 0 1 2.2-3.5l2.2-5.6A3 3 0 0 1 27.2 8zM27.9 10.8 26.2 15.2h11.6l-1.7-4.4zM25 19a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM39 19a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span>';
+}

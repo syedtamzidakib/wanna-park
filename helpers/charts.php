@@ -67,7 +67,7 @@ function compact_money(float $v): string
 function status_bars(array $counts): string
 {
     $total = max(1, array_sum($counts));
-    $tones = ['pending' => 'var(--amber)', 'confirmed' => 'var(--blue)', 'active' => 'var(--brand)', 'completed' => 'var(--ink)', 'cancelled' => 'var(--line-2)', 'expired' => '#c4c4ca', 'no_show' => 'var(--red)'];
+    $tones = ['pending' => 'var(--amber)', 'confirmed' => 'var(--blue)', 'active' => 'var(--free)', 'completed' => 'var(--ink)', 'cancelled' => 'var(--line-2)', 'expired' => '#c4c4ca', 'no_show' => 'var(--red)'];
     $html = '<div class="meter" style="height:12px">';
     foreach ($counts as $k => $v) {
         if ($v > 0) {

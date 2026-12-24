@@ -92,9 +92,9 @@ The UI takes ideas from three real products without copying them:
 
 Wanna Park's own identity:
 
-* Ink black `#0B0B0C` + white, with **"Bay Green" `#00B86B`** as the brand colour (green = a free space).
+* Ink black `#0B0B0C` + white, with **yellow** as the brand colour (`#FACC15` in dark mode, darker gold `#946800` in light mode).
 * Slot colours used everywhere: **green** = available, **amber** = reserved, **red** = occupied, **grey** = unavailable or maintenance, **violet** = discrepancy.
-* A logo mark shaped like a parking bay "P" in a rounded square.
+* A logo mark shaped like a W made of parking bay lines, with a car parked in it, in a rounded square.
 * It avoids the usual "AI website" look: no purple gradients, no glassmorphism and no fake numbers. **Every number on every dashboard comes from the database.**
 
 ### 3.3 Folder structure

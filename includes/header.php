@@ -23,7 +23,7 @@ $unread = $user ? NotificationService::unreadCount((int) $user['id']) : 0;
 <header class="topnav" id="topnav">
   <div class="container">
     <a class="brand" href="<?= e(url('index.php')) ?>" aria-label="Wanna Park home">
-      <span class="brand-mark">P</span> Wanna Park
+      <?= logo_mark() ?> Wanna Park
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="<?= e(url('search.php')) ?>" class="<?= $navActive === 'search' ? 'active' : '' ?>">Find parking</a>

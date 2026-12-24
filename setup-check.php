@@ -82,7 +82,7 @@ $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '
 <title>Setup check · Wanna Park</title><?php require __DIR__ . '/includes/theme_head.php'; ?><link rel="stylesheet" href="<?= $h($base) ?>/assets/css/app.css"><link rel="icon" href="<?= $h($base) ?>/assets/images/favicon.svg"></head>
 <body style="background:var(--bg-page)">
 <div class="container container-narrow" style="padding-top:48px;padding-bottom:48px;max-width:760px">
-  <div class="row mb-2"><span class="brand-mark" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800">P</span><strong style="font-size:1.2rem">Wanna Park · Setup check</strong></div>
+  <div class="row mb-2"><img src="<?= $h($base) ?>/assets/images/logo.svg" alt="" width="36" height="36"><strong style="font-size:1.2rem">Wanna Park · Setup check</strong></div>
   <?php if ($message): ?><div class="alert alert-<?= $h($message[0]) ?>"><div><?= $h($message[1]) ?></div></div><?php endif; ?>
   <div class="card">
     <h1 style="font-size:1.5rem;letter-spacing:-.02em"><?= $allOk ? '✅ Everything looks good' : '⚠️ A few things need attention' ?></h1>

@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
   <div class="stats-strip">
     <div><strong><?= (int) $totals['facilities'] ?></strong><span>Partner car parks live</span></div>
     <div><strong><?= number_format($totals['spaces']) ?></strong><span>Parking spaces tracked</span></div>
-    <div><strong style="color:var(--brand)"><?= number_format($totals['free']) ?></strong><span>Bookable spaces free right now</span></div>
+    <div><strong style="color:var(--free-ink)"><?= number_format($totals['free']) ?></strong><span>Bookable spaces free right now</span></div>
     <div><strong><?= number_format($completed) ?></strong><span>Parking sessions completed</span></div>
   </div>
 </section>
@@ -162,7 +162,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section section-dark" id="iot">
   <div class="container split">
     <div>
-      <span class="eyebrow" style="background:rgba(0,184,107,.15);color:#8ef0bf"><?= icon('radio', 14) ?> Smart parking layer</span>
+      <span class="eyebrow"><?= icon('radio', 14) ?> Smart parking layer</span>
       <h2 style="font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-0.035em">A booking says a slot is yours.<br>A sensor says a car is actually there.</h2>
       <p class="muted" style="font-size:1.0625rem">Wanna Park tracks both, separately. When they disagree — a stranger in your reserved space, a car that overstayed, someone who left without checking out — the car park sees it instantly and can act.</p>
       <ul class="check-list">

@@ -1,5 +1,5 @@
 <aside class="auth-side">
-  <a class="brand" href="<?= e(url('index.php')) ?>" style="color:#fff"><span class="brand-mark">P</span> Wanna Park</a>
+  <a class="brand" href="<?= e(url('index.php')) ?>" style="color:#fff"><?= logo_mark() ?> Wanna Park</a>
   <div>
     <h2><?= e($authHeadline ?? 'Your space is waiting.') ?></h2>
     <p style="color:#a3a3ab;max-width:400px"><?= e($authSub ?? 'Reserve a specific slot, pay in seconds and scan in at the gate.') ?></p>

@@ -17,7 +17,7 @@
       </div>
       <div id="occ-board"><p class="muted">Loading…</p></div>
       <div class="legend mt-2">
-        <span><i style="background:var(--brand)"></i>Free</span><span><i style="background:var(--amber)"></i>Reserved</span>
+        <span><i style="background:var(--free)"></i>Free</span><span><i style="background:var(--amber)"></i>Reserved</span>
         <span><i style="background:var(--red)"></i>In use / occupied</span><span><i style="background:var(--violet)"></i>Needs attention</span><span><i style="background:var(--line-2)"></i>Out of service / no data</span>
       </div>
     </section>

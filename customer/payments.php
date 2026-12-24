@@ -35,7 +35,7 @@ require dirname(__DIR__) . '/includes/app_header.php';
         <td><?= e(label($p['purpose'])) ?></td>
         <td><?= e(payment_method_label($p['method'])) ?><?php if ($p['payer_reference']): ?><div class="cell-sub"><?= e($p['payer_reference']) ?></div><?php endif; ?></td>
         <td><?= status_badge($p['status']) ?></td>
-        <td class="num nowrap"><?= $p['purpose'] === 'refund' ? '<span style="color:var(--brand-ink)">+' . e(money($p['amount'])) . '</span>' : e(money($p['amount'])) ?></td>
+        <td class="num nowrap"><?= $p['purpose'] === 'refund' ? '<span style="color:var(--free-ink)">+' . e(money($p['amount'])) . '</span>' : e(money($p['amount'])) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

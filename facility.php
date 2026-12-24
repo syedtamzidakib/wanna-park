@@ -77,7 +77,7 @@ require __DIR__ . '/includes/header.php';
           <div><strong><?= (int) $stats['total'] ?></strong><span>Total spaces</span></div>
           <div><strong><?= (int) $stats['reservable'] ?></strong><span>Bookable online</span></div>
           <div><strong><?= (int) $stats['occupied'] ?></strong><span>Occupied now (<?= (int) $stats['occupancy_pct'] ?>%)</span></div>
-          <div><strong style="color:var(--brand-ink)"><?= (int) $stats['available'] ?></strong><span>Free to book now</span></div>
+          <div><strong style="color:var(--free-ink)"><?= (int) $stats['available'] ?></strong><span>Free to book now</span></div>
         </div>
         <div class="mt-2"><?= capacity_meter($stats) ?></div>
         <p class="hint">Total capacity includes staff, emergency and walk-in spaces that cannot be booked online.</p>
