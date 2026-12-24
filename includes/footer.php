@@ -5,7 +5,7 @@
       <div>
         <a class="brand" href="<?= e(url('index.php')) ?>" style="color:#fff"><span class="brand-mark">P</span> Wanna Park</a>
         <p class="mt-2" style="max-width:320px">Book your parking before you arrive. A smart parking reservation &amp; management platform for Sylhet — a Metropolitan University CSE project.</p>
-        <p class="small" style="color:#8e8e96">Demo platform: facilities, payments and sensors shown here are simulated sample data.</p>
+        <p class="small" style="color:#8e8e96">University demo: the places are real, but their parking spaces, prices, bookings, reviews, payments and sensors are simulated and they are not Wanna Park partners.</p>
       </div>
       <div>
         <h4>Drivers</h4>
@@ -23,11 +23,12 @@
         <h4>Project</h4>
         <a href="<?= e(url('index.php')) ?>#how">How it works</a>
         <a href="<?= e(url('setup-check.php')) ?>">Installation check</a>
-        <a href="https://github.com/" rel="noopener" target="_blank">GitHub</a>
+        <a href="https://github.com/syedtamzidakib/wanna-park" rel="noopener" target="_blank">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> Wanna Park · Metropolitan University, Sylhet · Department of CSE</span>
+      <span>Developed by <strong style="color:#fff">Syed Tamzid Akib</strong></span>
       <span>Prices in Bangladeshi Taka (৳) · Times in Asia/Dhaka</span>
     </div>
   </div>

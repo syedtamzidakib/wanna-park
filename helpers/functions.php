@@ -102,6 +102,9 @@ function is_api_request(): bool
 function input(string $key, $default = null)
 {
     $v = $_POST[$key] ?? $_GET[$key] ?? $default;
+    if (is_array($v)) {
+        return $default; // ?q[]=x — every caller expects a single value
+    }
     return is_string($v) ? trim($v) : $v;
 }
 
@@ -395,7 +398,7 @@ function parse_window(?string $date, ?string $start, $duration): array
         throw new DomainException('Choose a valid date and start time.');
     }
     $s = DateTimeImmutable::createFromFormat('Y-m-d H:i', $date . ' ' . $start);
-    if (!$s) {
+    if (!$s || $s->format('Y-m-d') !== $date) { // PHP turns 31 Feb into 3 Mar
         throw new DomainException('Choose a valid date and start time.');
     }
     $minutes = (int) $duration;

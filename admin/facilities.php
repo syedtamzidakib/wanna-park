@@ -37,7 +37,7 @@ $status = in_array(input('status'), ['pending', 'approved', 'rejected', 'suspend
 $rows = Database::fetchAll(
     'SELECT f.*, p.business_name, p.status AS partner_status, u.full_name AS owner_name, u.phone AS owner_phone,
             (SELECT COUNT(*) FROM parking_slots s WHERE s.facility_id = f.id) AS slots,
-            (SELECT MIN(hourly_rate) FROM facility_rates r WHERE r.facility_id = f.id) AS min_rate
+            ' . Facility::RATE_COLUMNS . '
        FROM parking_facilities f JOIN parking_partners p ON p.id = f.partner_id JOIN users u ON u.id = p.user_id'
     . ($status ? ' WHERE f.status = :s' : '') . " ORDER BY (f.status = 'pending') DESC, f.name",
     $status ? ['s' => $status] : []
@@ -62,7 +62,7 @@ require dirname(__DIR__) . '/includes/app_header.php';
             <div class="small mt-1">Owner: <strong><?= e($f['business_name']) ?></strong> (<?= e($f['owner_name']) ?>, <?= e($f['owner_phone']) ?>) <?= $f['partner_status'] !== 'approved' ? status_badge($f['partner_status']) : '' ?></div></div>
           <?= status_badge($f['status']) ?>
         </div>
-        <div class="row row-wrap small mt-1"><span><strong><?= (int) $f['slots'] ?></strong> spaces</span><span class="muted">·</span><span>from <?= e(money($f['min_rate'] ?? 0)) ?>/h</span><span class="muted">·</span><span><?= $f['latitude'] ? 'GPS ' . e(round((float) $f['latitude'], 4) . ', ' . round((float) $f['longitude'], 4)) : '<span style="color:var(--red-ink)">no map location</span>' ?></span><?php if ($f['status'] === 'approved'): ?><span class="muted">·</span><span><?= (int) $st['occupancy_pct'] ?>% full now</span><?php endif; ?></div>
+        <div class="row row-wrap small mt-1"><span><strong><?= (int) $f['slots'] ?></strong> spaces</span><span class="muted">·</span><?= price_label($f) ?><span class="muted">·</span><span><?= $f['latitude'] ? 'GPS ' . e(round((float) $f['latitude'], 4) . ', ' . round((float) $f['longitude'], 4)) : '<span style="color:var(--red-ink)">no map location</span>' ?></span><?php if ($f['status'] === 'approved'): ?><span class="muted">·</span><span><?= (int) $st['occupancy_pct'] ?>% full now</span><?php endif; ?></div>
         <?php if ($f['review_note']): ?><p class="small muted mt-1 mb-0">Note: <?= e($f['review_note']) ?></p><?php endif; ?>
         <form method="post" class="row row-wrap mt-2"><?= csrf_field() ?><input type="hidden" name="facility_id" value="<?= (int) $f['id'] ?>">
           <input class="input input-sm" name="note" placeholder="Note to partner (optional)" style="max-width:240px">

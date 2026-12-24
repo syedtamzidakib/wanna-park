@@ -60,9 +60,50 @@
       return map;
     },
 
-    marker: function (map, lat, lng, label, cls, popup) {
-      var icon = L.divIcon({ className: 'wp-icon', html: '<div class="wp-marker ' + (cls || '') + '"><b>' + WP.esc(label) + '</b>P</div>', iconSize: [0, 0] });
-      var m = L.marker([lat, lng], { icon: icon }).addTo(map);
+    /** Nudge overlapping pins apart so every one can be read and tapped; redone after each zoom. */
+    spread: function (map, markers) {
+      var run = function () {
+        var pins = markers.map(function (m) {
+          var el = m.getElement().querySelector('.wp-marker'), p = map.latLngToLayerPoint(m.getLatLng());
+          return { el: el, x: p.x, y: p.y, x0: p.x, y0: p.y, w: el.offsetWidth + 4, h: el.offsetHeight + 4 };
+        });
+        for (var pass = 0, moved = true; moved && pass < 60; pass++) {
+          moved = false;
+          for (var i = 0; i < pins.length; i++) {
+            for (var j = i + 1; j < pins.length; j++) {
+              var a = pins[i], b = pins[j], dx = b.x - a.x, dy = b.y - a.y;
+              var ox = (a.w + b.w) / 2 - Math.abs(dx), oy = (a.h + b.h) / 2 - Math.abs(dy);
+              if (ox <= 0.5 || oy <= 0.5) { continue; }
+              moved = true;
+              if (ox < oy) { var sx = (dx < 0 ? -ox : ox) / 2; a.x -= sx; b.x += sx; } else { var sy = (dy < 0 ? -oy : oy) / 2; a.y -= sy; b.y += sy; }
+            }
+          }
+        }
+        pins.forEach(function (p) {
+          p.el.style.setProperty('--dx', Math.round(p.x - p.x0) + 'px');
+          p.el.style.setProperty('--dy', Math.round(p.y - p.y0) + 'px');
+          p.el.classList.toggle('moved', Math.abs(p.x - p.x0) + Math.abs(p.y - p.y0) > 6);
+        });
+      };
+      map.on('zoomend', run);
+      run();
+    },
+
+    /** Pin for a car park in a list: free spaces + car price, or "Closed". */
+    facilityMarker: function (map, f, query) {
+      var cls = !f.open ? 'closed' : (f.free === 0 ? 'full' : (f.free <= 3 ? 'low' : ''));
+      var prices = [];
+      if (f.car !== null) { prices.push('Car ' + WP.money(f.car) + '/h'); }
+      if (f.bike !== null) { prices.push('Motorcycle ' + WP.money(f.bike) + '/h'); }
+      return WP.marker(map, f.lat, f.lng, f.open ? f.free : '–', cls,
+        '<strong>' + WP.esc(f.name) + '</strong><br>' + WP.esc(f.area) + ' · ' + (f.open ? f.free + ' free' : 'Closed now') + '<br>' + prices.join(' · ') +
+        '<br><a href="' + WP.esc(WP.url('facility.php?id=' + f.id + query)) + '">View &amp; book →</a>',
+        f.open ? (f.car !== null ? WP.money(f.car) : 'P') : 'Closed');
+    },
+
+    marker: function (map, lat, lng, label, cls, popup, tail) {
+      var icon = L.divIcon({ className: 'wp-icon', html: '<div class="wp-marker ' + (cls || '') + '"><b>' + WP.esc(label) + '</b>' + WP.esc(tail || 'P') + '</div>', iconSize: [0, 0] });
+      var m = L.marker([lat, lng], { icon: icon, riseOnHover: true }).addTo(map);
       if (popup) { m.bindPopup(popup); }
       return m;
     },
@@ -77,6 +118,29 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
+    // Light / dark mode (the first paint is handled by includes/theme_head.php)
+    var root = document.documentElement;
+    var applyTheme = function (t) {
+      root.setAttribute('data-theme', t);
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+        var text = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        b.setAttribute('aria-label', text);
+        b.title = text;
+      });
+    };
+    var savedTheme = function () { try { return localStorage.getItem('wp-theme'); } catch (e) { return null; } };
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(root.getAttribute('data-theme') || 'light');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('wp-theme', t); } catch (e) { /* private mode: lasts for this page */ }
+        applyTheme(t);
+      });
+    });
+    system.addEventListener('change', function (e) { if (!savedTheme()) { applyTheme(e.matches ? 'dark' : 'light'); } });
+    window.addEventListener('storage', function (e) { if (e.key === 'wp-theme' && e.newValue) { applyTheme(e.newValue); } });
+
     // Mobile nav + sidebar
     document.querySelectorAll('[data-toggle-nav]').forEach(function (b) {
       b.addEventListener('click', function () { document.getElementById('topnav').classList.toggle('open'); });

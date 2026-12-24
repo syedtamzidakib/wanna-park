@@ -81,6 +81,8 @@ register_shutdown_function(static function () use ($base, $testDb) {
 $GLOBALS['wp_test_parent_pid'] = getmypid();
 
 // A private, deterministic car park for booking tests (24 h, 4 spaces).
+// The lifecycle job also runs the sensor simulator, which could park a random car in a test space.
+Database::query("UPDATE settings SET setting_value = '0' WHERE setting_key = 'simulator_autorun'");
 Setting::flush();
 $partnerId = (int) Database::value("SELECT id FROM parking_partners WHERE status = 'approved' ORDER BY id LIMIT 1");
 $fid = Database::insert('parking_facilities', [

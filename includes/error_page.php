@@ -4,7 +4,7 @@ page_title($err['title']);
 $bodyClass = 'error';
 $safe = true;
 try { require __DIR__ . '/header.php'; } catch (Throwable $t) { $safe = false; }
-if (!$safe): ?><!DOCTYPE html><html><head><meta charset="utf-8"><title>Wanna Park</title><link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>"></head><body><?php endif; ?>
+if (!$safe): ?><!DOCTYPE html><html><head><meta charset="utf-8"><title>Wanna Park</title><?php require __DIR__ . '/theme_head.php'; ?><link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>"></head><body><?php endif; ?>
 <section class="error-page">
   <div>
     <div class="big"><?= isset($err['code']) ? (int) $err['code'] : '!' ?></div>

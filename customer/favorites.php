@@ -8,7 +8,7 @@ if (is_post()) {
     redirect('customer/favorites.php');
 }
 $rows = Database::fetchAll(
-    "SELECT f.*, (SELECT MIN(hourly_rate) FROM facility_rates r WHERE r.facility_id = f.id) AS min_rate
+    'SELECT f.*, ' . Facility::RATE_COLUMNS . "
        FROM favorites fv JOIN parking_facilities f ON f.id = fv.facility_id
       WHERE fv.user_id = :u AND f.status = 'approved' ORDER BY fv.created_at DESC",
     ['u' => (int) $user['id']]
@@ -27,7 +27,7 @@ require dirname(__DIR__) . '/includes/app_header.php';
       <form method="post"><?= csrf_field() ?><input type="hidden" name="facility" value="<?= (int) $f['id'] ?>"><button class="btn btn-ghost btn-icon" type="submit" aria-label="Remove from saved" title="Remove"><?= icon('heart', 18) ?></button></form>
     </div>
     <div class="mt-2"><?= capacity_meter($f['stats']) ?></div>
-    <div class="row-between mt-2"><?= availability_label($f['stats']) ?><span class="price"><?= e(money($f['min_rate'] ?? 0)) ?><small>/hour</small></span></div>
+    <div class="row-between mt-2"><?= availability_label($f['stats'], Facility::isOpenNow($f)) ?><?= price_label($f) ?></div>
     <a class="btn btn-block mt-2" href="<?= e(url('facility.php', ['id' => $f['id']])) ?>">Book here</a>
   </div>
 <?php endforeach; ?>

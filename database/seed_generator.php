@@ -6,8 +6,9 @@
  *
  * All times are written as SQL expressions relative to the moment of import
  * (NOW()/CURDATE()), so the demo always has live, upcoming and past bookings —
- * no matter when it is imported. Everything here is FICTIONAL sample data:
- * no real business has partnered with Wanna Park.
+ * no matter when it is imported. The car parks are named after real
+ * Sylhet places, but everything else is FICTIONAL sample data: no real
+ * business has partnered with Wanna Park.
  */
 declare(strict_types=1);
 
@@ -149,14 +150,14 @@ $partners = [
 ];
 
 // =====================================================================
-// FACILITIES (fictional names, real Sylhet neighbourhoods)
+// FACILITIES (real Sylhet places from OpenStreetMap; parking details are invented)
 // layout: floor => [ [zone, type, count, reservable], ... ]
 // =====================================================================
 $facilityDefs = [
     [
-        'partner_id' => 1, 'name' => 'Zindabazar City Centre Parking', 'facility_type' => 'shopping_complex', 'area' => 'Zindabazar',
-        'address' => 'Basement & ground floor, City Centre complex, Zindabazar Road, Sylhet 3100',
-        'lat' => 24.8975, 'lng' => 91.8710, 'phone' => '01730010001', 'open' => '08:00:00', 'close' => '23:00:00', 'h24' => 0,
+        'partner_id' => 1, 'name' => 'Blue Water Shopping City Parking', 'facility_type' => 'shopping_complex', 'area' => 'Zindabazar',
+        'address' => 'Blue Water Shopping City, Zindabazar, Sylhet 3100',
+        'lat' => 24.8950, 'lng' => 91.8682, 'phone' => '01730010001', 'open' => '08:00:00', 'close' => '23:00:00', 'h24' => 0,
         'description' => 'Two-level covered car park directly under the shopping floors. Lifts from both levels, EV chargers in Basement 1 and a dedicated motorcycle bay.',
         'amenities' => ['cctv', 'security_guard', 'covered', 'ev_charging', 'wheelchair_access', 'lift', 'washroom'],
         'rates' => ['normal' => 50, 'ev' => 80, 'accessible' => 40, 'family' => 60, 'vip' => 120, 'motorcycle' => 20, 'staff' => 0, 'emergency' => 0],
@@ -167,9 +168,9 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 2, 'name' => 'Amberkhana Medical Plaza Parking', 'facility_type' => 'hospital', 'area' => 'Amberkhana',
-        'address' => 'Medical Plaza forecourt, Airport Road, Amberkhana, Sylhet 3100',
-        'lat' => 24.9046, 'lng' => 91.8698, 'phone' => '01730010002', 'open' => '00:00:00', 'close' => '00:00:00', 'h24' => 1,
+        'partner_id' => 2, 'name' => 'Osmani Medical College Hospital Parking', 'facility_type' => 'hospital', 'area' => 'Kajolshah',
+        'address' => 'M.A.G. Osmani Medical College Hospital, New Medical Road, Kajolshah, Sylhet 3100',
+        'lat' => 24.9004, 'lng' => 91.8532, 'phone' => '01730010002', 'open' => '00:00:00', 'close' => '00:00:00', 'h24' => 1,
         'description' => 'Open-air hospital car park, open 24 hours. Accessible spaces beside the main entrance and emergency bays kept clear for ambulances.',
         'amenities' => ['cctv', 'security_guard', 'wheelchair_access', 'washroom', 'open_24h'],
         'rates' => ['normal' => 40, 'accessible' => 30, 'family' => 50, 'motorcycle' => 15, 'staff' => 0, 'emergency' => 0],
@@ -179,9 +180,9 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 1, 'name' => 'Uposhohor Business Tower Parking', 'facility_type' => 'office', 'area' => 'Shahjalal Uposhohor',
-        'address' => 'Business Tower, Block B, Main Road, Shahjalal Uposhohor, Sylhet 3100',
-        'lat' => 24.8893, 'lng' => 91.8874, 'phone' => '01730010003', 'open' => '07:00:00', 'close' => '22:00:00', 'h24' => 0,
+        'partner_id' => 1, 'name' => 'Sylhet City Corporation Parking', 'facility_type' => 'office', 'area' => 'Bondor Bazar',
+        'address' => 'Sylhet City Corporation, Bondor Bazar Road, Sylhet 3100',
+        'lat' => 24.8905, 'lng' => 91.8703, 'phone' => '01730010003', 'open' => '07:00:00', 'close' => '22:00:00', 'h24' => 0,
         'description' => 'Secure basement parking for offices and visitors. Reserved EV bays and a large motorcycle zone near the ramp.',
         'amenities' => ['cctv', 'security_guard', 'covered', 'ev_charging', 'lift'],
         'rates' => ['normal' => 45, 'ev' => 70, 'accessible' => 35, 'motorcycle' => 15, 'staff' => 0],
@@ -191,8 +192,8 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 1, 'name' => 'Osmani Airport Park & Fly', 'facility_type' => 'airport', 'area' => 'Airport Road',
-        'address' => 'Park & Fly lot, Airport Road, near Osmani International Airport, Sylhet',
+        'partner_id' => 1, 'name' => 'Osmani International Airport Parking', 'facility_type' => 'airport', 'area' => 'Airport Road',
+        'address' => 'Osmani International Airport, Airport Road, Sylhet',
         'lat' => 24.9582, 'lng' => 91.8682, 'phone' => '01730010004', 'open' => '00:00:00', 'close' => '00:00:00', 'h24' => 1,
         'description' => 'Long-stay open lot five minutes from the terminal. Book up to 12 hours; family spaces sized for microbuses.',
         'amenities' => ['cctv', 'security_guard', 'ev_charging', 'wheelchair_access', 'washroom', 'open_24h', 'car_wash'],
@@ -203,9 +204,9 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 2, 'name' => 'Chowhatta Grand Hotel Parking', 'facility_type' => 'hotel', 'area' => 'Chowhatta',
-        'address' => 'Grand Hotel premises, Chowhatta Point, Sylhet 3100',
-        'lat' => 24.8993, 'lng' => 91.8649, 'phone' => '01730010005', 'open' => '00:00:00', 'close' => '00:00:00', 'h24' => 1,
+        'partner_id' => 2, 'name' => 'Rose View Hotel Parking', 'facility_type' => 'hotel', 'area' => 'Shahjalal Uposhohor',
+        'address' => 'Rose View Hotel, Shahjalal Uposhohor, Sylhet 3100',
+        'lat' => 24.8862, 'lng' => 91.8813, 'phone' => '01730010005', 'open' => '00:00:00', 'close' => '00:00:00', 'h24' => 1,
         'description' => 'Hotel car park open to the public, with valet on request and premium spaces near the lobby.',
         'amenities' => ['cctv', 'security_guard', 'covered', 'valet', 'open_24h', 'washroom'],
         'rates' => ['normal' => 55, 'accessible' => 45, 'vip' => 110, 'staff' => 0],
@@ -215,9 +216,9 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 2, 'name' => 'Tilagarh Campus Gate Parking', 'facility_type' => 'university', 'area' => 'Tilagarh',
-        'address' => 'Opposite the main campus gate, Tilagarh, Sylhet 3100',
-        'lat' => 24.8952, 'lng' => 91.9018, 'phone' => '01730010006', 'open' => '07:00:00', 'close' => '21:00:00', 'h24' => 0,
+        'partner_id' => 2, 'name' => 'MC College Parking', 'facility_type' => 'university', 'area' => 'Tilagarh',
+        'address' => 'Murari Chand (MC) College, Tilagarh, Sylhet 3100',
+        'lat' => 24.8981, 'lng' => 91.9018, 'phone' => '01730010006', 'open' => '07:00:00', 'close' => '21:00:00', 'h24' => 0,
         'description' => 'Budget parking for students and visitors with a big motorcycle zone.',
         'amenities' => ['cctv', 'security_guard'],
         'rates' => ['normal' => 30, 'accessible' => 25, 'motorcycle' => 10, 'staff' => 0],
@@ -227,9 +228,9 @@ $facilityDefs = [
         'status' => 'approved',
     ],
     [
-        'partner_id' => 1, 'name' => 'Subhanighat Shopping Arcade Parking', 'facility_type' => 'shopping_complex', 'area' => 'Subhanighat',
-        'address' => 'Arcade rear lot, Subhanighat Point, Sylhet 3100',
-        'lat' => 24.8902, 'lng' => 91.8762, 'phone' => '01730010007', 'open' => '09:00:00', 'close' => '22:00:00', 'h24' => 0,
+        'partner_id' => 1, 'name' => 'Latif Center Parking', 'facility_type' => 'shopping_complex', 'area' => 'Zindabazar',
+        'address' => 'Latif Center, Zindabazar, Sylhet 3100',
+        'lat' => 24.8956, 'lng' => 91.8689, 'phone' => '01730010007', 'open' => '09:00:00', 'close' => '22:00:00', 'h24' => 0,
         'description' => 'New partner car park awaiting admin approval.',
         'amenities' => ['cctv', 'security_guard'],
         'rates' => ['normal' => 40, 'motorcycle' => 15],
@@ -239,10 +240,10 @@ $facilityDefs = [
         'status' => 'pending',
     ],
     [
-        'partner_id' => 3, 'name' => 'Bondor Bazar Convention Hall Parking', 'facility_type' => 'event_venue', 'area' => 'Bondor Bazar',
-        'address' => 'Convention Hall compound, Bondor Bazar, Sylhet 3100',
-        'lat' => 24.8921, 'lng' => 91.8676, 'phone' => '01730010008', 'open' => '10:00:00', 'close' => '23:00:00', 'h24' => 0,
-        'description' => 'Event-day parking for weddings and conventions. Partner application pending.',
+        'partner_id' => 3, 'name' => 'Sylhet District Stadium Parking', 'facility_type' => 'event_venue', 'area' => 'Rikabibazar',
+        'address' => 'Sylhet District Stadium, Rikabibazar, Sylhet 3100',
+        'lat' => 24.8982, 'lng' => 91.8625, 'phone' => '01730010008', 'open' => '10:00:00', 'close' => '23:00:00', 'h24' => 0,
+        'description' => 'Event-day parking for matches and public events. Partner application pending.',
         'amenities' => ['security_guard', 'washroom'],
         'rates' => ['normal' => 50, 'family' => 60, 'motorcycle' => 20],
         'layout' => [
@@ -250,9 +251,23 @@ $facilityDefs = [
         ],
         'status' => 'pending',
     ],
+    [
+        'partner_id' => 1, 'name' => 'Metropolitan University Parking', 'facility_type' => 'university', 'area' => 'Bateshwar',
+        'address' => 'Metropolitan University permanent campus, Sylhet–Tamabil Highway, Bateshwar, Sylhet 3104',
+        'lat' => 24.9296, 'lng' => 91.9735, 'phone' => '01730010009', 'open' => '07:00:00', 'close' => '21:00:00', 'h24' => 0,
+        'description' => 'Campus parking for students, faculty and visitors, with a large motorcycle zone and spaces reserved for staff.',
+        'amenities' => ['cctv', 'security_guard', 'wheelchair_access', 'washroom'],
+        'rates' => ['normal' => 30, 'accessible' => 20, 'motorcycle' => 10, 'staff' => 0],
+        'layout' => [
+            'G' => [['A', 'normal', 20, 1], ['A', 'accessible', 2, 1], ['M', 'motorcycle', 20, 1], ['S', 'staff', 8, 0]],
+        ],
+        'status' => 'approved',
+    ],
 ];
+// Shown on every car park page: the places are real, everything about their parking is invented.
+$sampleNote = 'Sample listing for a university demo: the place is real, but the spaces, prices, bookings and reviews shown here are made up, and it is not a Wanna Park partner.';
 
-$facilities = $amenities = $rates = $slots = $sensors = [];
+$facilities =$amenities = $rates = $slots = $sensors = [];
 $slotId = 0;
 $sensorId = 0;
 $slotsByFacility = [];
@@ -260,7 +275,7 @@ foreach ($facilityDefs as $i => $f) {
     $fid = $i + 1;
     $facilities[] = [
         'id' => $fid, 'partner_id' => $f['partner_id'], 'name' => $f['name'], 'facility_type' => $f['facility_type'],
-        'description' => $f['description'], 'address' => $f['address'], 'area' => $f['area'], 'city' => 'Sylhet',
+        'description' => $f['description'] . "\n\n" . $sampleNote, 'address' => $f['address'], 'area' => $f['area'], 'city' => 'Sylhet',
         'latitude' => $f['lat'], 'longitude' => $f['lng'], 'contact_phone' => $f['phone'],
         'opening_time' => $f['open'], 'closing_time' => $f['close'], 'is_24h' => $f['h24'], 'image_path' => null,
         'status' => $f['status'], 'review_note' => null,
@@ -491,7 +506,7 @@ $makeBooking = function (int $vehicleId, int $slot, array $when, string $status,
     return $bid;
 };
 
-$approvedFacilities = [1, 2, 3, 4, 5, 6];
+$approvedFacilities = [1, 2, 3, 4, 5, 6, 9];
 $bookableSlots = function (int $fid, array $vehicle) use ($slotsByFacility, $slots): array {
     $ok = compatible($vehicle);
     return array_values(array_filter($slotsByFacility[$fid], static fn ($sid) => $slots[$sid]['is_reservable'] && $slots[$sid]['status'] === 'active' && in_array($slots[$sid]['slot_type'], $ok, true)));
@@ -505,10 +520,10 @@ $facilityHours = function (int $fid) use ($facilityDefs): array {
 };
 
 // --- 1) The demo customer's own story -----------------------------------
-// Active right now at Zindabazar (normal slot G-A05).
+// Active right now at Blue Water (normal slot G-A05).
 $custSlotActive = $slotsByFacility[1][array_search('G-A05', array_map(static fn ($id) => $slots[$id]['slot_code'], $slotsByFacility[1]), true)];
 $makeBooking($custCar, $custSlotActive, ['now', -55, 180], 'active', ['in_off' => 4, 'booked_before' => 200]);
-// Upcoming tomorrow at the airport and in 3 days at Uposhohor (motorcycle).
+// Upcoming tomorrow at the airport and in 3 days at the City Corporation (motorcycle).
 $makeBooking($custCar, $slotsByFacility[4][3], ['day', 1, 9 * 60 + 30, 300], 'confirmed', ['booked_before' => 300]);
 $makeBooking($custBike, $bookableSlots(3, $vehicleById[$custBike])[2], ['day', 3, 10 * 60, 240], 'confirmed', ['booked_before' => 120]);
 // History
@@ -520,7 +535,7 @@ $makeBooking($custCar, $slotsByFacility[1][9], ['day', -13, 15 * 60, 60], 'expir
 
 // --- 2) Platform history: last 30 days ------------------------------------
 $allVehicleIds = array_values(array_map(static fn ($v) => $v["id"], array_filter($vehicles, static fn ($v) => $v["user_id"] !== $c6)));
-$demand = [1 => 9, 2 => 6, 3 => 5, 4 => 6, 5 => 3, 6 => 4];
+$demand = [1 => 9, 2 => 6, 3 => 5, 4 => 6, 5 => 3, 6 => 4, 9 => 5];
 for ($d = -30; $d <= -1; $d++) {
     foreach ($approvedFacilities as $fid) {
         $n = $demand[$fid] + mt_rand(-2, 2) + (in_array((int) date('N', strtotime("$d days")), [5, 6], true) ? 2 : 0);
@@ -547,7 +562,7 @@ for ($d = -30; $d <= -1; $d++) {
 }
 
 // --- 3) Right now: active bookings so the live dashboards have data ------
-$activeShare = [1 => 0.42, 2 => 0.45, 3 => 0.4, 4 => 0.38, 5 => 0.35, 6 => 0.3];
+$activeShare = [1 => 0.42, 2 => 0.45, 3 => 0.4, 4 => 0.38, 5 => 0.35, 6 => 0.3, 9 => 0.35];
 $activeSlots = [$custSlotActive => true];
 foreach ($approvedFacilities as $fid) {
     $target = (int) round(count($slotsByFacility[$fid]) * $activeShare[$fid] * 0.7);
@@ -601,7 +616,7 @@ foreach ($approvedFacilities as $fid) {
         }
     }
 }
-// One overstay in progress at Zindabazar (ended 25 min ago, still parked).
+// One overstay in progress at Blue Water (ended 25 min ago, still parked).
 foreach ($bookableSlots(1, $vehicleById[$allVehicleIds[5]]) as $cand) {
     if (!isset($activeSlots[$cand]) && $makeBooking($allVehicleIds[5], $cand, ['now', -205, 180], 'active', ['in_off' => 3, 'overstay' => true])) {
         $activeSlots[$cand] = true;
@@ -670,21 +685,21 @@ $incidents = [
     ['facility_id' => 4, 'slot_id' => $slotsByFacility[4][40], 'booking_id' => null, 'incident_type' => 'sensor_fault', 'plate_seen' => null, 'notes' => 'Sensor reported occupied with no vehicle present; battery replaced.', 'status' => 'open', 'reported_by' => $pUser1, 'resolved_at' => null, 'created_at' => day(-1, 9 * 60)],
 ];
 $notifications = [
-    ['user_id' => $customer, 'type' => 'checked_in', 'title' => 'Checked in', 'message' => 'You are checked in at Zindabazar City Centre Parking, slot G-A05.', 'link' => 'customer/bookings.php?tab=active', 'is_read' => 0, 'created_at' => rel(-51)],
-    ['user_id' => $customer, 'type' => 'booking_confirmed', 'title' => 'Booking confirmed', 'message' => 'Your Osmani Airport Park & Fly booking for tomorrow is confirmed.', 'link' => 'customer/bookings.php?tab=upcoming', 'is_read' => 0, 'created_at' => rel(-300)],
+    ['user_id' => $customer, 'type' => 'checked_in', 'title' => 'Checked in', 'message' => 'You are checked in at Blue Water Shopping City Parking, slot G-A05.', 'link' => 'customer/bookings.php?tab=active', 'is_read' => 0, 'created_at' => rel(-51)],
+    ['user_id' => $customer, 'type' => 'booking_confirmed', 'title' => 'Booking confirmed', 'message' => 'Your Osmani International Airport Parking booking for tomorrow is confirmed.', 'link' => 'customer/bookings.php?tab=upcoming', 'is_read' => 0, 'created_at' => rel(-300)],
     ['user_id' => $customer, 'type' => 'complaint_update', 'title' => 'Complaint update', 'message' => 'Your complaint "Overstay charge seems too high" is being reviewed.', 'link' => 'customer/complaints.php', 'is_read' => 1, 'created_at' => day(-1, 600)],
-    ['user_id' => $pUser1, 'type' => 'new_booking', 'title' => 'New booking', 'message' => 'A new booking was made for Osmani Airport Park & Fly tomorrow morning.', 'link' => 'partner/bookings.php', 'is_read' => 0, 'created_at' => rel(-300)],
-    ['user_id' => $pUser1, 'type' => 'overstay', 'title' => 'Overstay detected', 'message' => 'A booking at Zindabazar City Centre Parking is past its end time and not checked out.', 'link' => 'partner/occupancy.php?facility=1', 'is_read' => 0, 'created_at' => rel(-24)],
-    ['user_id' => $pUser1, 'type' => 'facility_submitted', 'title' => 'Car park submitted', 'message' => 'Subhanighat Shopping Arcade Parking was sent for admin approval.', 'link' => 'partner/facilities.php', 'is_read' => 1, 'created_at' => day(-1, 830)],
+    ['user_id' => $pUser1, 'type' => 'new_booking', 'title' => 'New booking', 'message' => 'A new booking was made for Osmani International Airport Parking tomorrow morning.', 'link' => 'partner/bookings.php', 'is_read' => 0, 'created_at' => rel(-300)],
+    ['user_id' => $pUser1, 'type' => 'overstay', 'title' => 'Overstay detected', 'message' => 'A booking at Blue Water Shopping City Parking is past its end time and not checked out.', 'link' => 'partner/occupancy.php?facility=1', 'is_read' => 0, 'created_at' => rel(-24)],
+    ['user_id' => $pUser1, 'type' => 'facility_submitted', 'title' => 'Car park submitted', 'message' => 'Latif Center Parking was sent for admin approval.', 'link' => 'partner/facilities.php', 'is_read' => 1, 'created_at' => day(-1, 830)],
     ['user_id' => $admin, 'type' => 'partner_application', 'title' => 'New partner application', 'message' => 'Bondor Events & Convention Co. (Demo) applied to become a parking partner.', 'link' => 'admin/users.php?role=partner', 'is_read' => 0, 'created_at' => day(-2, 905)],
-    ['user_id' => $admin, 'type' => 'facility_submitted', 'title' => 'Car park awaiting approval', 'message' => 'Subhanighat Shopping Arcade Parking is waiting for approval.', 'link' => 'admin/facilities.php?status=pending', 'is_read' => 0, 'created_at' => day(-1, 830)],
-    ['user_id' => $admin, 'type' => 'complaint', 'title' => 'New complaint', 'message' => 'EV charger not working — Osmani Airport Park & Fly.', 'link' => 'admin/complaints.php', 'is_read' => 0, 'created_at' => day(-1, 16 * 60)],
+    ['user_id' => $admin, 'type' => 'facility_submitted', 'title' => 'Car park awaiting approval', 'message' => 'Latif Center Parking is waiting for approval.', 'link' => 'admin/facilities.php?status=pending', 'is_read' => 0, 'created_at' => day(-1, 830)],
+    ['user_id' => $admin, 'type' => 'complaint', 'title' => 'New complaint', 'message' => 'EV charger not working — Osmani International Airport Parking.', 'link' => 'admin/complaints.php', 'is_read' => 0, 'created_at' => day(-1, 16 * 60)],
 ];
 $activity = [
     ['user_id' => $admin, 'action' => 'partner.approved', 'entity_type' => 'partner', 'entity_id' => 1, 'details' => 'Surma Parking Services Ltd. (Demo)', 'ip_address' => '127.0.0.1', 'created_at' => day(-148, 640)],
     ['user_id' => $admin, 'action' => 'partner.approved', 'entity_type' => 'partner', 'entity_id' => 2, 'details' => 'Sylhet Care & Hospitality Group (Demo)', 'ip_address' => '127.0.0.1', 'created_at' => day(-138, 700)],
     ['user_id' => $admin, 'action' => 'user.suspended', 'entity_type' => 'user', 'entity_id' => $c6, 'details' => 'Repeated unauthorised parking reported by partners', 'ip_address' => '127.0.0.1', 'created_at' => day(-9, 660)],
-    ['user_id' => $pUser1, 'action' => 'facility.submitted', 'entity_type' => 'facility', 'entity_id' => 7, 'details' => 'Subhanighat Shopping Arcade Parking', 'ip_address' => '127.0.0.1', 'created_at' => day(-1, 830)],
+    ['user_id' => $pUser1, 'action' => 'facility.submitted', 'entity_type' => 'facility', 'entity_id' => 7, 'details' => 'Latif Center Parking', 'ip_address' => '127.0.0.1', 'created_at' => day(-1, 830)],
     ['user_id' => $pUser3, 'action' => 'partner.applied', 'entity_type' => 'partner', 'entity_id' => 3, 'details' => 'Bondor Events & Convention Co. (Demo)', 'ip_address' => '127.0.0.1', 'created_at' => day(-2, 905)],
     ['user_id' => $pUser1, 'action' => 'incident.logged', 'entity_type' => 'slot', 'entity_id' => $incidentSlot, 'details' => 'Unauthorised parking', 'ip_address' => '127.0.0.1', 'created_at' => day(-3, 19 * 60 + 5)],
 ];
@@ -715,8 +730,9 @@ $sql = <<<SQL
 --    Partner   partner@wannapark.test   (Partner@123)
 --    Customer  customer@wannapark.test  (Customer@123)
 --
---  ALL facilities, businesses, people, vehicles and payments in this file
---  are FICTIONAL SAMPLE DATA for demonstration. Payments are simulated.
+--  Car parks are named after real places in Sylhet, but their spaces, prices,
+--  bookings and reviews, and all partners, people, vehicles and payments, are
+--  FICTIONAL SAMPLE DATA for demonstration. Payments are simulated.
 --  Times are relative to the moment you import, so the demo always has
 --  live, upcoming and past bookings.
 --  Generated by database/seed_generator.php

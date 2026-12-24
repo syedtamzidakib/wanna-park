@@ -12,6 +12,7 @@ $unread = $user ? NotificationService::unreadCount((int) $user['id']) : 0;
 <title><?= e($wpTitle ? $wpTitle . ' · Wanna Park' : 'Wanna Park — Book your parking before you arrive') ?></title>
 <meta name="description" content="Wanna Park lets drivers in Sylhet find, reserve and pay for a parking space before they arrive.">
 <meta name="theme-color" content="#0b0b0c">
+<?php require __DIR__ . '/theme_head.php'; ?>
 <link rel="icon" href="<?= e(asset('images/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <?php if (!empty($withMap)): ?><link rel="stylesheet" href="<?= e(asset('vendor/leaflet/leaflet.css')) ?>"><?php endif; ?>
@@ -31,6 +32,7 @@ $unread = $user ? NotificationService::unreadCount((int) $user['id']) : 0;
       <a href="<?= e(url('find-booking.php')) ?>" class="<?= $navActive === 'find' ? 'active' : '' ?>">Find my booking</a>
     </nav>
     <div class="nav-right">
+      <?= theme_toggle() ?>
       <?php if ($user): ?>
         <a class="bell" href="<?= e(url(($user['role'] === 'customer' ? 'customer' : $user['role']) . '/notifications.php')) ?>" aria-label="Notifications">
           <?= icon('bell', 20) ?><?php if ($unread): ?><span class="dot"><?= $unread > 9 ? '9+' : (int) $unread ?></span><?php endif; ?>

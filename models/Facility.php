@@ -6,6 +6,12 @@ final class Facility
     public const TYPES = ['shopping_complex', 'hospital', 'hotel', 'office', 'restaurant', 'university', 'airport', 'event_venue', 'private'];
     public const AMENITIES = ['cctv', 'security_guard', 'covered', 'ev_charging', 'wheelchair_access', 'washroom', 'lift', 'car_wash', 'valet', 'open_24h'];
 
+    /** Headline hourly prices for cards: a standard car space, and a motorcycle space. */
+    public const RATE_COLUMNS = "COALESCE(
+                       (SELECT r1.hourly_rate FROM facility_rates r1 WHERE r1.facility_id = f.id AND r1.slot_type = 'normal'),
+                       (SELECT MIN(r2.hourly_rate) FROM facility_rates r2 WHERE r2.facility_id = f.id AND r2.slot_type NOT IN ('motorcycle','staff','emergency'))) AS car_rate,
+                    (SELECT r3.hourly_rate FROM facility_rates r3 WHERE r3.facility_id = f.id AND r3.slot_type = 'motorcycle') AS bike_rate";
+
     public static function find(int $id): ?array
     {
         return Database::fetch(
@@ -175,8 +181,7 @@ final class Facility
         }
         $rows = Database::fetchAll(
             'SELECT f.*, p.business_name,
-                    (SELECT MIN(r.hourly_rate) FROM facility_rates r
-                      WHERE r.facility_id = f.id AND r.slot_type NOT IN (\'staff\',\'emergency\')) AS min_rate,
+                    ' . self::RATE_COLUMNS . ',
                     (SELECT AVG(rv.rating) FROM reviews rv WHERE rv.facility_id = f.id) AS avg_rating,
                     (SELECT COUNT(*) FROM reviews rv2 WHERE rv2.facility_id = f.id) AS review_count
                FROM parking_facilities f
@@ -195,10 +200,11 @@ final class Facility
         }
         unset($r);
         $sort = $filters['sort'] ?? '';
-        usort($rows, static function ($a, $b) use ($sort) {
+        $rate = ($filters['slot_type'] ?? '') === 'motorcycle' ? 'bike_rate' : 'car_rate';
+        usort($rows, static function ($a, $b) use ($sort, $rate) {
             switch ($sort) {
                 case 'price':
-                    return ($a['min_rate'] ?? 9e9) <=> ($b['min_rate'] ?? 9e9);
+                    return ($a[$rate] ?? 9e9) <=> ($b[$rate] ?? 9e9);
                 case 'availability':
                     return $b['stats']['available'] <=> $a['stats']['available'];
                 case 'rating':

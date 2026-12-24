@@ -62,6 +62,7 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($wpTitle) ?> · Wanna Park</title>
 <meta name="theme-color" content="#0b0b0c">
+<?php require __DIR__ . '/theme_head.php'; ?>
 <link rel="icon" href="<?= e(asset('images/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <?php if (!empty($withMap)): ?><link rel="stylesheet" href="<?= e(asset('vendor/leaflet/leaflet.css')) ?>"><?php endif; ?>
@@ -95,6 +96,7 @@ $wpRoleLabel = ['customer' => 'Customer', 'partner' => 'Parking partner', 'admin
       <div class="right">
         <?php if ($role === 'customer'): ?><a class="btn btn-brand btn-sm hide-sm" href="<?= e(url('search.php')) ?>"><?= icon('plus', 16) ?> Book parking</a><?php endif; ?>
         <?php if ($role === 'partner' && !empty($wpApproved)): ?><a class="btn btn-sm hide-sm" href="<?= e(url('partner/checkin.php')) ?>"><?= icon('scan', 16) ?> Check-in</a><?php endif; ?>
+        <?= theme_toggle() ?>
         <a class="bell" href="<?= e(url($role . '/notifications.php')) ?>" aria-label="Notifications"><?= icon('bell', 20) ?><?php if ($unread): ?><span class="dot"><?= $unread > 9 ? '9+' : (int) $unread ?></span><?php endif; ?></a>
       </div>
     </header>

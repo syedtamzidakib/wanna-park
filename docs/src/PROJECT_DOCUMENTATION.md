@@ -295,7 +295,7 @@ Wanna Park delivers the full reservation cycle from search to check-out for thre
 | Role | Email | Password |
 |---|---|---|
 | Administrator | `admin@wannapark.test` | `Admin@123` |
-| Partner (3 approved car parks + 1 pending) | `partner@wannapark.test` | `Partner@123` |
+| Partner (4 approved car parks + 1 pending) | `partner@wannapark.test` | `Partner@123` |
 | Partner | `partner2@wannapark.test` | `Partner@123` |
 | Partner (application pending) | `partner3@wannapark.test` | `Partner@123` |
 | Customer | `customer@wannapark.test` | `Customer@123` |

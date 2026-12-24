@@ -25,7 +25,7 @@ Database settings are in `config/database.php` (defaults: `127.0.0.1:3306`, user
 | Role | Email | Password | Notes |
 |---|---|---|---|
 | Administrator | `admin@wannapark.test` | `Admin@123` | |
-| Parking partner | `partner@wannapark.test` | `Partner@123` | Kamal Ahmed, Surma Parking Services: 3 approved car parks + 1 pending |
+| Parking partner | `partner@wannapark.test` | `Partner@123` | Kamal Ahmed, Surma Parking Services: 4 approved car parks + 1 pending |
 | Parking partner | `partner2@wannapark.test` | `Partner@123` | Second approved partner |
 | Parking partner | `partner3@wannapark.test` | `Partner@123` | Partner application **pending** admin approval |
 | Customer | `customer@wannapark.test` | `Customer@123` | Tanvir Ahmed, phone `01711000001`, has upcoming, active and past bookings |
@@ -33,7 +33,7 @@ Database settings are in `config/database.php` (defaults: `127.0.0.1:3306`, user
 | Customer | `rakib@wannapark.test` | `Customer@123` | 3 no-shows: blocked from booking until an admin resets |
 | Customer | `arif@wannapark.test` | `Customer@123` | Suspended account (cannot log in) |
 
-The login page also has one-click buttons that fill in the main demo accounts. All people, businesses, plates and payments in the demo data are **fictional**.
+The login page also has one-click buttons that fill in the main demo accounts. Car parks are named after real places in Sylhet (locations from OpenStreetMap), but their spaces, prices, bookings and reviews, and all partners, people, plates and payments, are **fictional**.
 
 ## What it does
 

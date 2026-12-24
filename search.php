@@ -18,7 +18,7 @@ $timeQuery = array_filter([
 ]);
 $mapData = array_map(static fn ($f) => [
     'id' => (int) $f['id'], 'name' => $f['name'], 'lat' => (float) $f['latitude'], 'lng' => (float) $f['longitude'],
-    'free' => $f['stats']['available'], 'rate' => (float) ($f['min_rate'] ?? 0), 'area' => $f['area'],
+    'free' => $f['stats']['available'], 'open' => $f['is_open_now'], 'car' => $f['car_rate'], 'bike' => $f['bike_rate'], 'area' => $f['area'],
 ], $results);
 
 page_title('Find parking');
@@ -75,13 +75,12 @@ require __DIR__ . '/includes/header.php';
           <div class="facility-meta">
             <span><?= icon('map-pin', 14) ?> <?= e($f['area']) ?></span>
             <span><?= icon('clock', 14) ?> <?= e(Facility::hoursLabel($f)) ?></span>
-            <?php if (!$f['is_open_now']): ?><span class="badge badge-grey">Closed now</span><?php endif; ?>
             <?php if ($f['avg_rating']): ?><span><?= stars((float) $f['avg_rating'], 12) ?> <?= number_format((float) $f['avg_rating'], 1) ?></span><?php endif; ?>
           </div>
           <?= capacity_meter($f['stats']) ?>
           <div class="facility-foot mt-1">
-            <?= availability_label($f['stats']) ?>
-            <span class="price"><?= e(money($f['min_rate'] ?? 0)) ?><small>/hour</small></span>
+            <?= availability_label($f['stats'], $f['is_open_now']) ?>
+            <?= price_label($f) ?>
           </div>
         </div>
       </a>
@@ -96,9 +95,10 @@ $userPos = $filters['lat'] !== null ? json_encode([(float) $filters['lat'], (flo
 $inlineScript = '<script>document.addEventListener("DOMContentLoaded",function(){
 var data=' . json_encode($mapData, JSON_HEX_TAG | JSON_HEX_AMP) . ', me=' . $userPos . ', q=' . json_encode($timeQuery ? '&' . http_build_query($timeQuery) : '') . ';
 var m=WP.map(document.getElementById("map"),{zoom:13,scroll:true});var b=[];var markers={};
-data.forEach(function(f){var cls=f.free===0?"full":(f.free<=3?"low":"");markers[f.id]=WP.marker(m,f.lat,f.lng,f.free,cls,"<strong>"+WP.esc(f.name)+"</strong><br>"+WP.esc(f.area)+" · "+f.free+" free<br>from "+WP.money(f.rate)+"/h<br><a href=\""+WP.url("facility.php?id="+f.id+q)+"\">View &amp; book →</a>");b.push([f.lat,f.lng]);});
+data.forEach(function(f){markers[f.id]=WP.facilityMarker(m,f,q);b.push([f.lat,f.lng]);});
 if(me){L.circleMarker(me,{radius:8,color:"#fff",weight:3,fillColor:"#2f6fe4",fillOpacity:1}).addTo(m).bindPopup("You are here");b.push(me);}
-if(b.length){m.fitBounds(b,{padding:[50,50],maxZoom:15});}
+if(b.length){m.fitBounds(b,{padding:[50,50],maxZoom:15,animate:false});}
+WP.spread(m,Object.values(markers));
 document.querySelectorAll(".facility-card").forEach(function(c){c.addEventListener("mouseenter",function(){var mk=markers[c.dataset.id];if(mk){mk.openPopup();}});});
 document.getElementById("near-me").addEventListener("click",function(){if(!navigator.geolocation){WP.toast("Location is not available in this browser","error");return;}
 navigator.geolocation.getCurrentPosition(function(p){var u=new URL(location.href);u.searchParams.set("lat",p.coords.latitude.toFixed(5));u.searchParams.set("lng",p.coords.longitude.toFixed(5));u.searchParams.set("sort","distance");location.href=u.toString();},

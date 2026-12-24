@@ -104,7 +104,7 @@ The login page has buttons that fill these in for you. More accounts (a pending 
 
 ## Step 9 — A 5-minute tour
 
-1. **Customer:** log in as the customer. On the home page search *Zindabazar*, open **Zindabazar City Centre Parking**, choose a date, time and duration, tap a **green** space on the floor map and click **Continue to payment**. On the payment page choose bKash, Nagad or Card (all **DEMO**) and pay. You get a ticket with a **Booking ID** (like `WP-7K3M9Q`) and a **QR code**.
+1. **Customer:** log in as the customer. On the home page search *Zindabazar*, open **Blue Water Shopping City Parking**, choose a date, time and duration, tap a **green** space on the floor map and click **Continue to payment**. On the payment page choose bKash, Nagad or Card (all **DEMO**) and pay. You get a ticket with a **Booking ID** (like `WP-7K3M9Q`) and a **QR code**.
 2. **Partner:** log out and log in as the partner. Open **Check-in**, type the Booking ID (or use **Scan QR** with a webcam), check the number plate and click **Check in**.
 3. **Live occupancy:** open **Live occupancy**, press **Run one sensor tick** or tick **Auto-tick every 6 seconds** to watch the simulated sensors. Try a scenario such as *Car in reserved space* and watch the discrepancy appear in violet.
 4. **Check-out:** back on **Check-in**, find the booking and click **Check out**. If the stay ran past the end time plus the free buffer, the overstay charge is calculated automatically.

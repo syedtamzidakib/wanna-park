@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
   <div class="grid grid-main mb-4">
     <div class="stack">
       <section class="card">
-        <div class="card-head"><div><h2>Live capacity</h2><p class="card-sub">Updated from sensors and bookings · <?= e(fmt_time(now())) ?></p></div><?= availability_label($stats) ?></div>
+        <div class="card-head"><div><h2>Live capacity</h2><p class="card-sub">Updated from sensors and bookings · <?= e(fmt_time(now())) ?></p></div><?= availability_label($stats, Facility::isOpenNow($facility)) ?></div>
         <div class="capacity-grid">
           <div><strong><?= (int) $stats['total'] ?></strong><span>Total spaces</span></div>
           <div><strong><?= (int) $stats['reservable'] ?></strong><span>Bookable online</span></div>

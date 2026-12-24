@@ -25,12 +25,34 @@ function facility_thumb(array $f): string
         . ($kind ? '<span class="kind">' . e($kind) . '</span>' : '') . '</div></div>';
 }
 
-function availability_label(array $stats): string
+function availability_label(array $stats, bool $open = true): string
 {
+    if (!$open) {
+        return '<span class="avail closed"><i></i>Closed now</span>';
+    }
     $a = (int) $stats['available'];
     $cls = $a === 0 ? 'full' : ($a <= 3 ? 'low' : '');
     $text = $a === 0 ? 'Full right now' : $a . ' space' . ($a === 1 ? '' : 's') . ' free now';
     return '<span class="avail ' . $cls . '"><i></i>' . e($text) . '</span>';
+}
+
+/** "Car ৳50/h · Motorcycle ৳20/h" — needs Facility::RATE_COLUMNS in the query. */
+function price_label(array $f): string
+{
+    $out = '';
+    foreach (['car_rate' => ['car', 'Car'], 'bike_rate' => ['bike', 'Motorcycle']] as $key => [$ic, $name]) {
+        if (($f[$key] ?? null) !== null) {
+            $out .= '<span class="price" title="' . $name . '">' . icon($ic, 16) . '<span class="sr-only">' . $name . ' </span>' . e(money($f[$key])) . '<small>/h</small></span>';
+        }
+    }
+    return '<span class="prices">' . $out . '</span>';
+}
+
+/** Light/dark switch. app.js wires it up; the CSS shows the icon for the mode you would switch to. */
+function theme_toggle(): string
+{
+    return '<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode" title="Light / dark mode">'
+        . icon('moon', 20, 'to-dark') . icon('sun', 20, 'to-light') . '</button>';
 }
 
 function stars(?float $rating, int $size = 14): string

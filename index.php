@@ -5,7 +5,7 @@ $facilities = Facility::search([]);
 $totals = ['facilities' => count($facilities), 'spaces' => 0, 'free' => 0, 'reservable' => 0];
 foreach ($facilities as $f) {
     $totals['spaces'] += $f['stats']['total'];
-    $totals['free'] += $f['stats']['available'];
+    $totals['free'] += $f['is_open_now'] ? $f['stats']['available'] : 0;
     $totals['reservable'] += $f['stats']['reservable'];
 }
 $completed = (int) Database::value("SELECT COUNT(*) FROM bookings WHERE status = 'completed'");
@@ -18,7 +18,7 @@ $readings = Database::fetchAll(
 );
 $mapData = array_map(static fn ($f) => [
     'id' => (int) $f['id'], 'name' => $f['name'], 'area' => $f['area'], 'lat' => (float) $f['latitude'], 'lng' => (float) $f['longitude'],
-    'free' => $f['stats']['available'], 'rate' => $f['min_rate'] !== null ? (float) $f['min_rate'] : null,
+    'free' => $f['stats']['available'], 'open' => $f['is_open_now'], 'car' => $f['car_rate'], 'bike' => $f['bike_rate'],
 ], $facilities);
 $defaultStart = round_up_quarter(now()->modify('+30 minutes'));
 
@@ -68,15 +68,14 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="live-panel" aria-label="Live parking availability map">
-      <div class="map-fallback"></div>
-      <div class="map" id="hero-map"></div>
+      <div class="live-map"><div class="map-fallback"></div><div class="map" id="hero-map"></div></div>
       <div class="live-chip"><span class="pulse"></span> Live availability · <?= (int) $totals['free'] ?> free now</div>
       <div class="live-overlay">
         <?php foreach (array_slice($facilities, 0, 3) as $f): ?>
           <a class="live-card" href="<?= e(url('facility.php', ['id' => $f['id']])) ?>">
             <span class="pin"><?= icon(facility_type_icon($f['facility_type']), 18) ?></span>
-            <span class="grow"><strong style="display:block;font-size:.92rem"><?= e($f['name']) ?></strong><small style="color:#9b9ba3"><?= e($f['area']) ?> · from <?= e(money($f['min_rate'] ?? 0)) ?>/h</small></span>
-            <span class="count"><strong><?= (int) $f['stats']['available'] ?></strong><small>free</small></span>
+            <span class="grow"><strong style="display:block;font-size:.92rem"><?= e($f['name']) ?></strong><small style="color:#9b9ba3"><?= e($f['area']) ?> · car <?= e(money($f['car_rate'] ?? 0)) ?>/h</small></span>
+            <span class="count"><strong><?= $f['is_open_now'] ? (int) $f['stats']['available'] : '–' ?></strong><small><?= $f['is_open_now'] ? 'free' : 'closed' ?></small></span>
           </a>
         <?php endforeach; ?>
       </div>
@@ -150,8 +149,8 @@ require __DIR__ . '/includes/header.php';
             </div>
             <?= capacity_meter($f['stats']) ?>
             <div class="facility-foot mt-1">
-              <?= availability_label($f['stats']) ?>
-              <span class="price"><?= e(money($f['min_rate'] ?? 0)) ?><small>/hour</small></span>
+              <?= availability_label($f['stats'], $f['is_open_now']) ?>
+              <?= price_label($f) ?>
             </div>
           </div>
         </a>
@@ -218,6 +217,6 @@ require __DIR__ . '/includes/header.php';
 $scripts = ['vendor/leaflet/leaflet.js'];
 $inlineScript = '<script>document.addEventListener("DOMContentLoaded",function(){var data=' . json_encode($mapData, JSON_HEX_TAG | JSON_HEX_AMP) . ';
 var m=WP.map(document.getElementById("hero-map"),{dark:true,zoom:13,zoomControl:false});if(!m)return;
-var b=[];data.forEach(function(f){var cls=f.free===0?"full":(f.free<=3?"low":"");WP.marker(m,f.lat,f.lng,f.free,cls,"<strong>"+WP.esc(f.name)+"</strong><br>"+f.free+" free · from "+WP.money(f.rate||0)+"/h<br><a href=\""+WP.url("facility.php?id="+f.id)+"\">View &amp; book →</a>");b.push([f.lat,f.lng]);});
-if(b.length){m.fitBounds(b,{padding:[60,60],maxZoom:14});m.panBy([0,90]);}});</script>';
+var b=[],pins=[];data.forEach(function(f){pins.push(WP.facilityMarker(m,f,""));b.push([f.lat,f.lng]);});
+if(b.length){m.fitBounds(b,{paddingTopLeft:[40,80],paddingBottomRight:[40,24],maxZoom:14,animate:false});}WP.spread(m,pins);});</script>';
 require __DIR__ . '/includes/footer.php';
