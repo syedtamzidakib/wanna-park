@@ -766,6 +766,17 @@ $sql .= rows('notifications', $notifications);
 $sql .= rows('activity_logs', $activity);
 $sql .= rows('favorites', $favorites);
 $sql .= rows('settings', $settings);
+$sql .= <<<'SQL'
+-- Demo bookings for later must have been made before now, never in the future.
+UPDATE `payments` p JOIN `bookings` b ON b.id = p.booking_id
+   SET p.paid_at = DATE_SUB(p.paid_at, INTERVAL TIMESTAMPDIFF(MINUTE, @wp_now, b.created_at) + 300 + MOD(b.id * 37, 600) MINUTE),
+       p.created_at = DATE_SUB(p.created_at, INTERVAL TIMESTAMPDIFF(MINUTE, @wp_now, b.created_at) + 300 + MOD(b.id * 37, 600) MINUTE)
+ WHERE b.created_at > DATE_SUB(@wp_now, INTERVAL 10 MINUTE);
+UPDATE `bookings` SET created_at = DATE_SUB(@wp_now, INTERVAL 300 + MOD(id * 37, 600) MINUTE)
+ WHERE created_at > DATE_SUB(@wp_now, INTERVAL 10 MINUTE);
+UPDATE `reviews` SET created_at = @wp_now WHERE created_at > @wp_now;
+
+SQL;
 $sql .= "SET FOREIGN_KEY_CHECKS = 1;\n";
 
 $target = $argv[1] ?? WP_ROOT . '/sql/wanna_park.sql';

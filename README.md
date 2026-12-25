@@ -87,7 +87,7 @@ php tools/maintenance.php
 Runs the booking lifecycle jobs now (expire unpaid holds, mark no-shows, flag overstays).
 
 ```bash
-php database/seed_generator.php > sql/wanna_park.sql
+php database/seed_generator.php
 ```
 Rebuilds the SQL file with fresh demo data whose dates are relative to today (the import uses `CURDATE()`, so the demo always looks current).
 

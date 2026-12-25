@@ -317,7 +317,7 @@ html[data-theme="dark"] .theme-toggle .to-light { display: inline-block; }
 .wp-marker.closed b { background: #6b6b73; color: #fff; }
 .leaflet-div-icon.wp-icon { background: none; border: 0; }
 .leaflet-popup-content-wrapper { border-radius: 12px; font-family: var(--font); }
-.leaflet-container { font-family: var(--font); background: #e8e8ea; }
+.leaflet-container { font-family: var(--font); background: #e8e8ea; isolation: isolate; }
 
 /* Sections */
 .section { padding: 80px 0; }
@@ -501,6 +501,7 @@ html[data-theme="dark"] .theme-toggle .to-light { display: inline-block; }
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
 .kv dt { font-size: .75rem; color: var(--muted); font-weight: 500; }
 .kv dd { margin: 2px 0 0; font-weight: 600; }
+.ticket .kv > div:has(.plate) { grid-column: 1 / -1; }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { position: relative; padding: 0 0 16px 26px; font-size: .875rem; }
 .timeline li::before { content: ""; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }

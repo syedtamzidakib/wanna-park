@@ -4417,4 +4417,12 @@ INSERT INTO `settings` (`setting_key`, `setting_value`, `label`, `description`) 
 ('demo_payment_failure_percent', '0', 'Demo payment random failure (%)', 'Simulate random payment failures (0 = never fail unless the test card is used).'),
 ('maintenance_last_run', '2000-01-01 00:00:00', 'Maintenance last run', 'Internal: last automatic lifecycle run.');
 
+-- Demo bookings for later must have been made before now, never in the future.
+UPDATE `payments` p JOIN `bookings` b ON b.id = p.booking_id
+   SET p.paid_at = DATE_SUB(p.paid_at, INTERVAL TIMESTAMPDIFF(MINUTE, @wp_now, b.created_at) + 300 + MOD(b.id * 37, 600) MINUTE),
+       p.created_at = DATE_SUB(p.created_at, INTERVAL TIMESTAMPDIFF(MINUTE, @wp_now, b.created_at) + 300 + MOD(b.id * 37, 600) MINUTE)
+ WHERE b.created_at > DATE_SUB(@wp_now, INTERVAL 10 MINUTE);
+UPDATE `bookings` SET created_at = DATE_SUB(@wp_now, INTERVAL 300 + MOD(id * 37, 600) MINUTE)
+ WHERE created_at > DATE_SUB(@wp_now, INTERVAL 10 MINUTE);
+UPDATE `reviews` SET created_at = @wp_now WHERE created_at > @wp_now;
 SET FOREIGN_KEY_CHECKS = 1;

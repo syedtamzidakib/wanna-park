@@ -505,6 +505,8 @@ test('No two blocking bookings overlap on any slot in the seed data', function (
 test('Every payment belongs to an existing booking and every active booking is paid', function () {
     eq(0, (int) Database::value('SELECT COUNT(*) FROM payments p LEFT JOIN bookings b ON b.id = p.booking_id WHERE b.id IS NULL'));
     eq(0, (int) Database::value("SELECT COUNT(*) FROM bookings WHERE status IN ('confirmed','active') AND payment_status NOT IN ('paid','partially_refunded')"));
+    eq(0, (int) Database::value('SELECT COUNT(*) FROM bookings WHERE created_at > DATE_ADD(NOW(), INTERVAL 1 MINUTE)'), 'bookings made in the future');
+    eq(0, (int) Database::value('SELECT COUNT(*) FROM payments WHERE paid_at > DATE_ADD(NOW(), INTERVAL 1 MINUTE)'), 'payments made in the future');
 });
 
 // ------------------------------------------------------------------ summary
